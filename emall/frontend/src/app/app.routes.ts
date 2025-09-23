@@ -1,0 +1,35 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
+import { LoginComponent } from './pages/login/login.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { UsersComponent } from './pages/users/users.component';
+import { OrgsComponent } from './pages/orgs/orgs.component';
+
+export const routes: Routes = [
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: '',
+    canActivate: [authGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: 'dashboard', component: DashboardComponent },
+      {
+        path: 'users',
+        component: UsersComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'orgs',
+        component: OrgsComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      }
+    ]
+  },
+  { path: '**', redirectTo: 'dashboard' }
+];

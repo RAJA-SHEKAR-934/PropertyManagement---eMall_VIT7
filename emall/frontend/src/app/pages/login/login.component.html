@@ -1,0 +1,24 @@
+<div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50">
+  <mat-card class="w-full max-w-md shadow-xl">
+    <mat-card-header>
+      <mat-card-title class="text-2xl font-semibold">eMall Admin Login</mat-card-title>
+      <mat-card-subtitle>Sign in with your administrator account</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="admin@emall.local" />
+          <mat-error *ngIf="form.controls.email.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="form.controls.email.hasError('email')">Enter a valid email</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="password" />
+          <mat-error>Password is required</mat-error>
+        </mat-form-field>
+        <button mat-raised-button color="primary" class="w-full" type="submit" [disabled]="loading">Login</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

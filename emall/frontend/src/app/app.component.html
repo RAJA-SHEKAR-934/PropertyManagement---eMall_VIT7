@@ -1,0 +1,37 @@
+<ng-container *ngIf="authService.currentUser$ | async as user; else anonymous">
+  <div class="min-h-screen bg-slate-50">
+    <mat-toolbar color="primary" class="sticky top-0 z-30 flex justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-xl font-semibold">eMall Property Management</span>
+        <nav class="hidden md:flex items-center gap-2">
+          <a
+            *ngFor="let link of links"
+            mat-button
+            routerLinkActive="bg-white/20"
+            [routerLink]="link.path"
+            [class.hidden]="!canShow(link)"
+          >
+            <mat-icon class="mr-1">{{ link.icon }}</mat-icon>
+            {{ link.label }}
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="hidden text-right md:block">
+          <div class="text-sm font-medium">{{ user.firstName }} {{ user.lastName }}</div>
+          <div class="text-xs opacity-80">{{ user.roles.join(', ') }}</div>
+        </div>
+        <button mat-icon-button color="inherit" (click)="logout()" matTooltip="Logout">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </mat-toolbar>
+    <main class="mx-auto max-w-6xl p-6">
+      <router-outlet />
+    </main>
+  </div>
+</ng-container>
+
+<ng-template #anonymous>
+  <router-outlet />
+</ng-template>

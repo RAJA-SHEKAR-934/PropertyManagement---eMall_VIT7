@@ -1,0 +1,37 @@
+<div class="space-y-6">
+  <div class="grid gap-4 md:grid-cols-2">
+    <mat-card class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+      <mat-card-header>
+        <mat-card-title>Welcome back</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="authService.currentUser$ | async as user" class="space-y-2">
+          <div class="text-2xl font-semibold">{{ user.firstName }} {{ user.lastName }}</div>
+          <div class="opacity-90">Roles: {{ user.roles.join(', ') }}</div>
+          <div class="opacity-80" *ngIf="user.organizationName">Organization: {{ user.organizationName }}</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card>
+      <mat-card-content>
+        <div class="text-lg font-medium mb-2">System status</div>
+        <p class="text-slate-600">All core services are operational.</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <ng-container *ngFor="let card of featureCards">
+      <mat-card *ngIf="canAccess(card)" class="flex flex-col justify-between">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>{{ card.icon }}</mat-icon>
+          <mat-card-title>{{ card.title }}</mat-card-title>
+          <mat-card-subtitle>{{ card.description }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-actions>
+          <a mat-stroked-button color="primary" [routerLink]="card.link">Open</a>
+        </mat-card-actions>
+      </mat-card>
+    </ng-container>
+  </div>
+</div>
