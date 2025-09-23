@@ -1,0 +1,29 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="text-sm text-gray-500">Today's Bookings</h3>
+    <p class="text-3xl font-bold">{{ kpiBookingsToday }}</p>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="text-sm text-gray-500">Revenue (₹)</h3>
+    <p class="text-3xl font-bold">{{ kpiRevenueToday | number }}</p>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="text-sm text-gray-500">Utilization</h3>
+    <p class="text-3xl font-bold">{{ kpiUtilization }}%</p>
+  </div>
+</div>
+
+<div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white p-4 rounded shadow h-80">
+    <h3 class="mb-2 font-medium">Revenue - Last 7 Days</h3>
+    <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" type="line"></canvas>
+  </div>
+
+  <div class="bg-white p-4 rounded shadow h-80 flex flex-col">
+    <h3 class="mb-2 font-medium">Space Utilization</h3>
+    <div class="flex-1">
+      <canvas baseChart [data]="doughnutChartData" [options]="doughnutChartOptions" type="doughnut"></canvas>
+    </div>
+  </div>
+</div>
+

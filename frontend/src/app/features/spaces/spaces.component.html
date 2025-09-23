@@ -1,0 +1,18 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white p-4 rounded shadow">
+    <h2 class="text-lg font-semibold mb-4">Browse Business Spaces</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="border p-3 rounded" *ngFor="let s of spaces">
+        <h3 class="font-medium">{{ s.name }}</h3>
+        <p class="text-sm text-gray-500">₹ {{ s.price | number }}</p>
+        <button mat-raised-button color="primary" class="mt-2" (click)="choose(s.id)">
+          {{ selectedSpace === s.id ? 'Selected' : 'Select' }}
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <h2 class="text-lg font-semibold mb-4">Availability Calendar</h2>
+    <full-calendar [options]="calendarOptions"></full-calendar>
+  </div>
+</div>
