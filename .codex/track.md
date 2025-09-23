@@ -13,3 +13,5 @@
 2025-09-23T23:04:12+05:30 - Codex - Scaffolded domain modules with audited entities and repositories (org: Organization/Address; user: Role/User/UserRole; space, pricing, booking, billing, complaint, notify, file).
 
 2025-09-23T23:09:57+05:30 - Codex - Authored Flyway V1/V2 migrations for MySQL and SQLite (roles/users/org seeds plus catalog scaffolds) and aligned Flyway locations for vendor-specific execution.
+
+2025-09-23T23:10:27+05:30 - Codex - Removed legacy com.example.demo scaffold to complete migration to com.emall package structure.
