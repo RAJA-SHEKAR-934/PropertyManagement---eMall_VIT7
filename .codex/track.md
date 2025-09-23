@@ -1,0 +1,3 @@
+# Change Log
+
+2025-09-23T22:50:10+05:30 - Codex - Established monorepo skeleton (emall/backend, emall/frontend), migrated existing Spring project assets under backend, and created initial .codex artifacts capturing requirements/design/tasks for Phase-0. Catalogued existing auth components for reuse: emall/backend/src/main/java/com/example/demo/configuration/SecurityConfig.java, emall/backend/src/main/java/com/example/demo/service/userService.java, emall/backend/src/main/java/com/example/demo/controller/userController.java, emall/backend/src/main/java/com/example/demo/model/User.java, emall/backend/src/main/java/com/example/demo/repository/UserRepo.java.
