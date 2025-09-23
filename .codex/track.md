@@ -15,3 +15,5 @@
 2025-09-23T23:09:57+05:30 - Codex - Authored Flyway V1/V2 migrations for MySQL and SQLite (roles/users/org seeds plus catalog scaffolds) and aligned Flyway locations for vendor-specific execution.
 
 2025-09-23T23:10:27+05:30 - Codex - Removed legacy com.example.demo scaffold to complete migration to com.emall package structure.
+
+2025-09-23T23:24:32+05:30 - Codex - Implemented JWT security stack (services, filter, config), auth/org/user controllers with DTOs/services, and added Flyway-backed integration tests plus test profile configuration.
