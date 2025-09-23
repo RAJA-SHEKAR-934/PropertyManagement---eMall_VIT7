@@ -17,3 +17,7 @@
 2025-09-23T23:10:27+05:30 - Codex - Removed legacy com.example.demo scaffold to complete migration to com.emall package structure.
 
 2025-09-23T23:24:32+05:30 - Codex - Implemented JWT security stack (services, filter, config), auth/org/user controllers with DTOs/services, and added Flyway-backed integration tests plus test profile configuration.
+
+2025-09-23T23:49:45+05:30 - Codex - Scaffolded Angular frontend (Material + Tailwind + Bootstrap), built auth flow with guards/interceptor/services, and added dashboard/login/users/orgs pages hitting backend APIs.
+
+2025-09-23T23:51:53+05:30 - Codex - Updated Phase-0 checklist and wrote root README detailing backend/frontend workflows and environment configuration.

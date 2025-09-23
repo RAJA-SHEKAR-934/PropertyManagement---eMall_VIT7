@@ -1,10 +1,10 @@
 # Phase-0 Checklist
-- [ ] Backend skeleton & profiles
-- [ ] Flyway V1 with users/roles/org
-- [ ] JWT login + `/me`
-- [ ] Angular login/dashboard
-- [ ] Users list (ADMIN)
-- [ ] Orgs list (ADMIN)
-- [ ] CORS + Actuator
+- [x] Backend skeleton & profiles
+- [x] Flyway V1 with users/roles/org
+- [x] JWT login + `/me`
+- [x] Angular login/dashboard
+- [x] Users list (ADMIN)
+- [x] Orgs list (ADMIN)
+- [x] CORS + Actuator
 - [ ] Dockerfile & simple compose (optional)
-- [ ] README updated
+- [x] README updated
