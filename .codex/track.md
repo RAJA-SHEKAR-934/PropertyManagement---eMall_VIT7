@@ -3,3 +3,5 @@
 2025-09-23T22:50:10+05:30 - Codex - Established monorepo skeleton (emall/backend, emall/frontend), migrated existing Spring project assets under backend, and created initial .codex artifacts capturing requirements/design/tasks for Phase-0. Catalogued existing auth components for reuse: emall/backend/src/main/java/com/example/demo/configuration/SecurityConfig.java, emall/backend/src/main/java/com/example/demo/service/userService.java, emall/backend/src/main/java/com/example/demo/controller/userController.java, emall/backend/src/main/java/com/example/demo/model/User.java, emall/backend/src/main/java/com/example/demo/repository/UserRepo.java.
 
 2025-09-23T22:52:01+05:30 - Codex - Updated backend Maven coordinates and dependencies to Spring Boot 3 stack requirements (security, validation, JPA, JWT, Flyway, MySQL, SQLite, Actuator, Testcontainers).
+
+2025-09-23T22:52:42+05:30 - Codex - Replaced legacy application.properties with profile-aware application.yml configuring dev SQLite and prod MySQL datasources plus Flyway and auth settings.
