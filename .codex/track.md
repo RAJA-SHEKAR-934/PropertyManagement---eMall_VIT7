@@ -9,3 +9,5 @@
 2025-09-23T22:53:21+05:30 - Codex - Added EmallApplication entry point under com.emall with JPA auditing enabled to anchor new package structure.
 
 2025-09-23T22:55:18+05:30 - Codex - Introduced common package (ApiResponse, paging DTO, exception handler hierarchy, auditing base entity, auditor-aware bean) to support shared backend concerns.
+
+2025-09-23T23:04:12+05:30 - Codex - Scaffolded domain modules with audited entities and repositories (org: Organization/Address; user: Role/User/UserRole; space, pricing, booking, billing, complaint, notify, file).
