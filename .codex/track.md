@@ -7,3 +7,5 @@
 2025-09-23T22:52:42+05:30 - Codex - Replaced legacy application.properties with profile-aware application.yml configuring dev SQLite and prod MySQL datasources plus Flyway and auth settings.
 
 2025-09-23T22:53:21+05:30 - Codex - Added EmallApplication entry point under com.emall with JPA auditing enabled to anchor new package structure.
+
+2025-09-23T22:55:18+05:30 - Codex - Introduced common package (ApiResponse, paging DTO, exception handler hierarchy, auditing base entity, auditor-aware bean) to support shared backend concerns.
