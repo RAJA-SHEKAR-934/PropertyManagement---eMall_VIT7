@@ -43,7 +43,7 @@ public class AuthService {
         return new LoginResponse(token, expiresIn);
     }
 
-    public UserResponse register(RegisterRequest request) {\n        CreateUserRequest createUserRequest = new CreateUserRequest(
+    public UserResponse register(RegisterRequest request) {        CreateUserRequest createUserRequest = new CreateUserRequest(
             request.firstName(),
             request.lastName(),
             request.email(),
