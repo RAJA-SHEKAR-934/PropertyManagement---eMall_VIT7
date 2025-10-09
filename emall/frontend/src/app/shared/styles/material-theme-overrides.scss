@@ -1,0 +1,331 @@
+// Material Design theme overrides for enhanced UI
+
+// Card enhancements
+.mat-mdc-card {
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: box-shadow 0.2s ease !important;
+  
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  }
+  
+  .mat-mdc-card-header {
+    padding: 16px 16px 0 16px !important;
+    
+    .mat-mdc-card-title {
+      font-size: 1.25rem !important;
+      font-weight: 500 !important;
+      color: #333 !important;
+      margin-bottom: 4px !important;
+    }
+    
+    .mat-mdc-card-subtitle {
+      color: #666 !important;
+      font-size: 0.875rem !important;
+    }
+  }
+  
+  .mat-mdc-card-content {
+    padding: 16px !important;
+  }
+  
+  .mat-mdc-card-actions {
+    padding: 8px 16px 16px 16px !important;
+    
+    .mat-mdc-button {
+      margin-right: 8px !important;
+    }
+  }
+}
+
+// Button enhancements
+.mat-mdc-raised-button {
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-1px) !important;
+  }
+  
+  &:active {
+    transform: translateY(0) !important;
+  }
+}
+
+.mat-mdc-outlined-button {
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    background-color: rgba(25, 118, 210, 0.04) !important;
+  }
+}
+
+.mat-mdc-icon-button {
+  border-radius: 50% !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+    transform: scale(1.05) !important;
+  }
+}
+
+// Form field enhancements
+.mat-mdc-form-field {
+  .mat-mdc-form-field-outline {
+    border-radius: 6px !important;
+  }
+  
+  &.mat-focused {
+    .mat-mdc-form-field-outline-thick {
+      border-color: #1976d2 !important;
+    }
+  }
+  
+  .mat-mdc-form-field-label {
+    color: #666 !important;
+  }
+  
+  .mat-mdc-form-field-hint {
+    color: #999 !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .mat-mdc-form-field-error {
+    color: #f44336 !important;
+    font-size: 0.75rem !important;
+  }
+}
+
+// Toolbar enhancements
+.mat-toolbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  
+  &.mat-primary {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%) !important;
+  }
+}
+
+// Dialog enhancements
+.mat-mdc-dialog-container {
+  .mat-mdc-dialog-surface {
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .mat-mdc-dialog-title {
+    font-size: 1.5rem !important;
+    font-weight: 500 !important;
+    color: #333 !important;
+    margin-bottom: 16px !important;
+  }
+  
+  .mat-mdc-dialog-content {
+    color: #666 !important;
+    line-height: 1.6 !important;
+  }
+  
+  .mat-mdc-dialog-actions {
+    padding: 16px 24px !important;
+    
+    .mat-mdc-button {
+      margin-left: 8px !important;
+    }
+  }
+}
+
+// Tab enhancements
+.mat-mdc-tab-group {
+  .mat-mdc-tab-header {
+    border-bottom: 1px solid #e0e0e0 !important;
+    
+    .mat-mdc-tab {
+      font-weight: 500 !important;
+      text-transform: none !important;
+      color: #666 !important;
+      
+      &.mdc-tab--active {
+        color: #1976d2 !important;
+      }
+    }
+    
+    .mat-mdc-tab-ink-bar {
+      background-color: #1976d2 !important;
+      height: 3px !important;
+      border-radius: 2px !important;
+    }
+  }
+  
+  .mat-mdc-tab-body-wrapper {
+    padding-top: 24px !important;
+  }
+}
+
+// Menu enhancements
+.mat-mdc-menu-panel {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  
+  .mat-mdc-menu-item {
+    font-size: 0.875rem !important;
+    line-height: 1.5 !important;
+    
+    .mat-icon {
+      margin-right: 12px !important;
+      color: #666 !important;
+    }
+    
+    &:hover {
+      background-color: rgba(25, 118, 210, 0.04) !important;
+    }
+  }
+}
+
+// Progress spinner enhancements
+.mat-mdc-progress-spinner {
+  circle {
+    stroke: #1976d2 !important;
+  }
+}
+
+// Tooltip enhancements
+.mat-mdc-tooltip {
+  background-color: rgba(0, 0, 0, 0.9) !important;
+  color: white !important;
+  font-size: 0.75rem !important;
+  border-radius: 4px !important;
+  padding: 6px 8px !important;
+}
+
+// Select enhancements
+.mat-mdc-select-panel {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  
+  .mat-mdc-option {
+    font-size: 0.875rem !important;
+    
+    &:hover {
+      background-color: rgba(25, 118, 210, 0.04) !important;
+    }
+    
+    &.mdc-list-item--selected {
+      background-color: rgba(25, 118, 210, 0.08) !important;
+      color: #1976d2 !important;
+    }
+  }
+}
+
+// Checkbox and radio enhancements
+.mat-mdc-checkbox {
+  .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background {
+    background-color: #1976d2 !important;
+    border-color: #1976d2 !important;
+  }
+}
+
+.mat-mdc-radio-button {
+  .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__outer-circle {
+    border-color: #1976d2 !important;
+  }
+  
+  .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__inner-circle {
+    background-color: #1976d2 !important;
+  }
+}
+
+// Datepicker enhancements
+.mat-datepicker-popup {
+  .mat-calendar {
+    border-radius: 8px !important;
+    
+    .mat-calendar-header {
+      background-color: #1976d2 !important;
+      color: white !important;
+      
+      .mat-calendar-arrow {
+        border-top-color: white !important;
+      }
+    }
+    
+    .mat-calendar-body-selected {
+      background-color: #1976d2 !important;
+      color: white !important;
+    }
+    
+    .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+      border-color: #1976d2 !important;
+    }
+  }
+}
+
+// Responsive enhancements
+@media (max-width: 768px) {
+  .mat-mdc-card {
+    margin: 8px !important;
+    
+    .mat-mdc-card-header {
+      padding: 12px 12px 0 12px !important;
+    }
+    
+    .mat-mdc-card-content {
+      padding: 12px !important;
+    }
+    
+    .mat-mdc-card-actions {
+      padding: 8px 12px 12px 12px !important;
+      
+      .mat-mdc-button {
+        font-size: 0.875rem !important;
+        padding: 6px 12px !important;
+      }
+    }
+  }
+  
+  .mat-mdc-dialog-container {
+    .mat-mdc-dialog-surface {
+      margin: 16px !important;
+      max-width: calc(100vw - 32px) !important;
+      max-height: calc(100vh - 32px) !important;
+    }
+  }
+  
+  .mat-toolbar {
+    padding: 0 8px !important;
+    
+    .mat-mdc-button {
+      font-size: 0.875rem !important;
+      padding: 6px 8px !important;
+      
+      .mat-icon {
+        font-size: 18px !important;
+        width: 18px !important;
+        height: 18px !important;
+      }
+    }
+  }
+}
+
+// Dark mode support (if needed in the future)
+@media (prefers-color-scheme: dark) {
+  .mat-mdc-card {
+    background-color: #2d2d2d !important;
+    color: #ffffff !important;
+    
+    .mat-mdc-card-title {
+      color: #ffffff !important;
+    }
+    
+    .mat-mdc-card-subtitle {
+      color: #cccccc !important;
+    }
+  }
+}

@@ -3,6 +3,11 @@
 @import "bootstrap/scss/bootstrap";
 @tailwind utilities;
 
+// Import shared styles
+@import "app/shared/styles/responsive-utilities";
+@import "app/shared/styles/material-theme-overrides";
+@import "app/shared/styles/snackbar-themes";
+
 html, body {
   height: 100%;
 }
@@ -11,4 +16,75 @@ body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   background-color: #f5f7fa;
+}
+
+// Global enhancements
+* {
+  box-sizing: border-box;
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}
+
+// Focus styles for accessibility
+*:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+// Remove focus outline for mouse users
+.js-focus-visible *:focus:not(.focus-visible) {
+  outline: none;
+}
+
+// Loading animation
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+// Skeleton loading animation
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+// Print styles
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .mat-toolbar,
+  .mat-mdc-fab,
+  .mat-mdc-icon-button {
+    display: none !important;
+  }
+  
+  .mat-mdc-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
 }

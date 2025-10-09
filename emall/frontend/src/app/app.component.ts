@@ -41,6 +41,8 @@ export class AppComponent {
 
   readonly links: NavLink[] = [
     { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
+    { label: 'Calendar', path: '/calendar', icon: 'event' },
+    { label: 'Reports', path: '/reports', icon: 'analytics', roles: ['ADMIN', 'MARKETING_STAFF'] },
     { label: 'Users', path: '/users', icon: 'group', roles: ['ADMIN'] },
     { label: 'Organizations', path: '/orgs', icon: 'domain', roles: ['ADMIN'] }
   ];

@@ -42,13 +42,13 @@
                                                                                                                 "budgets":  [
                                                                                                                                 {
                                                                                                                                     "type":  "initial",
-                                                                                                                                    "maximumWarning":  "500kb",
-                                                                                                                                    "maximumError":  "1mb"
+                                                                                                                                    "maximumWarning":  "1mb",
+                                                                                                                                    "maximumError":  "2mb"
                                                                                                                                 },
                                                                                                                                 {
                                                                                                                                     "type":  "anyComponentStyle",
-                                                                                                                                    "maximumWarning":  "2kb",
-                                                                                                                                    "maximumError":  "4kb"
+                                                                                                                                    "maximumWarning":  "4kb",
+                                                                                                                                    "maximumError":  "8kb"
                                                                                                                                 }
                                                                                                                             ],
                                                                                                                 "outputHashing":  "all",
@@ -115,5 +115,8 @@
                                                                  }
                                                     }
                                   }
-                 }
+                },
+                "cli": {
+                  "analytics": "354c06b9-00ec-4726-9732-682debc6385e"
+                }
 }

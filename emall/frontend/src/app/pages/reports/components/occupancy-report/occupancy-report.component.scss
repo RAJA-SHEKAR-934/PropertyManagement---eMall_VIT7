@@ -1,0 +1,223 @@
+.occupancy-report {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  
+  .summary-card {
+    .summary-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      
+      .summary-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background-color: #E3F2FD;
+        
+        mat-icon {
+          color: #1976D2;
+          font-size: 24px;
+          width: 24px;
+          height: 24px;
+        }
+      }
+      
+      .summary-details {
+        flex: 1;
+        
+        h3 {
+          margin: 0 0 4px 0;
+          font-size: 24px;
+          font-weight: 600;
+          color: #1976D2;
+        }
+        
+        p {
+          margin: 0 0 8px 0;
+          font-size: 14px;
+          color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .trend {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 12px;
+          font-weight: 500;
+          
+          mat-icon {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+        
+        .additional-info {
+          font-size: 12px;
+          color: rgba(0, 0, 0, 0.5);
+        }
+      }
+    }
+  }
+}
+
+.charts-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  
+  .chart-container {
+    .chart-wrapper {
+      height: 300px;
+      position: relative;
+    }
+  }
+}
+
+.table-section {
+  .table-container {
+    overflow-x: auto;
+    
+    .occupancy-table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      th, td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      }
+      
+      th {
+        background-color: #F5F5F5;
+        font-weight: 600;
+        color: rgba(0, 0, 0, 0.87);
+        font-size: 14px;
+      }
+      
+      td {
+        font-size: 14px;
+        
+        &.space-name {
+          font-weight: 500;
+        }
+        
+        &.revenue {
+          font-weight: 600;
+          color: #4CAF50;
+        }
+      }
+      
+      .occupancy-rate {
+        .high-occupancy {
+          color: #4CAF50;
+          font-weight: 600;
+        }
+        
+        .medium-occupancy {
+          color: #2196F3;
+          font-weight: 600;
+        }
+        
+        .low-occupancy {
+          color: #FF9800;
+          font-weight: 600;
+        }
+      }
+      
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        
+        &.status-excellent {
+          background-color: #E8F5E8;
+          color: #2E7D32;
+        }
+        
+        &.status-good {
+          background-color: #E3F2FD;
+          color: #1565C0;
+        }
+        
+        &.status-needs-attention {
+          background-color: #FFF3E0;
+          color: #EF6C00;
+        }
+      }
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  
+  mat-spinner {
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: rgba(0, 0, 0, 0.6);
+    margin: 0;
+  }
+}
+
+// Utility classes for trend colors
+.text-green-600 {
+  color: #16A085 !important;
+}
+
+.text-red-600 {
+  color: #E74C3C !important;
+}
+
+.text-gray-500 {
+  color: #6B7280 !important;
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .charts-section {
+    .chart-container {
+      .chart-wrapper {
+        height: 250px;
+      }
+    }
+  }
+  
+  .table-section {
+    .table-container {
+      .occupancy-table {
+        th, td {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}

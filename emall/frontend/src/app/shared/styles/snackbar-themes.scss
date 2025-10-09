@@ -1,0 +1,40 @@
+// Snackbar theme styles
+.success-snackbar {
+  --mdc-snackbar-container-color: #4caf50;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+  
+  .mat-mdc-snack-bar-action {
+    color: #ffffff !important;
+  }
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #f44336;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+  
+  .mat-mdc-snack-bar-action {
+    color: #ffffff !important;
+  }
+}
+
+.warning-snackbar {
+  --mdc-snackbar-container-color: #ff9800;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+  
+  .mat-mdc-snack-bar-action {
+    color: #ffffff !important;
+  }
+}
+
+.info-snackbar {
+  --mdc-snackbar-container-color: #2196f3;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+  
+  .mat-mdc-snack-bar-action {
+    color: #ffffff !important;
+  }
+}

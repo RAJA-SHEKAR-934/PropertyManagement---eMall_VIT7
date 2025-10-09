@@ -28,6 +28,20 @@ export class DashboardComponent {
 
   readonly featureCards: FeatureCard[] = [
     {
+      title: 'Property Calendar',
+      icon: 'event',
+      description: 'Manage property schedules, bookings, and maintenance events.',
+      link: '/calendar',
+      roles: []
+    },
+    {
+      title: 'Analytics & Reports',
+      icon: 'analytics',
+      description: 'View comprehensive reports on occupancy, revenue, and operations.',
+      link: '/reports',
+      roles: ['ADMIN', 'MARKETING_STAFF']
+    },
+    {
       title: 'Manage Users',
       icon: 'group',
       description: 'Create and manage tenant and staff accounts.',
@@ -44,6 +58,9 @@ export class DashboardComponent {
   ];
 
   canAccess(card: FeatureCard): boolean {
-    return card.roles.every(role => this.authService.hasRole(role));
+    if (card.roles.length === 0) {
+      return true; // No role restrictions
+    }
+    return card.roles.some(role => this.authService.hasRole(role));
   }
 }

@@ -28,6 +28,16 @@ export const routes: Routes = [
         component: OrgsComponent,
         canActivate: [roleGuard],
         data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'calendar',
+        loadChildren: () => import('./pages/calendar/calendar.module').then(m => m.CalendarModule)
+      },
+      {
+        path: 'reports',
+        loadChildren: () => import('./pages/reports/reports.module').then(m => m.ReportsModule),
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN', 'MARKETING_STAFF'] }
       }
     ]
   },

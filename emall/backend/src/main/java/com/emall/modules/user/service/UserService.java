@@ -100,7 +100,7 @@ public class UserService {
     }
 
     public User getByEmail(String email) {
-        return userRepository.findByEmail(email.toLowerCase())
+        return userRepository.findByEmailWithRoles(email.toLowerCase())
             .orElseThrow(() -> new NotFoundException("User not found"));
     }
 

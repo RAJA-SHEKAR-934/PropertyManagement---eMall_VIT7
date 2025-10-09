@@ -1,0 +1,157 @@
+<div class="occupancy-report" *ngIf="!isLoading && occupancyReport">
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-content">
+          <div class="summary-icon">
+            <mat-icon>home</mat-icon>
+          </div>
+          <div class="summary-details">
+            <h3>{{ occupancyReport.averageOccupancyRate | number:'1.1-1' }}%</h3>
+            <p>Average Occupancy</p>
+            <div class="trend" [ngClass]="getTrendColor()">
+              <mat-icon>{{ getTrendIcon() }}</mat-icon>
+              <span>{{ occupancyReport.summary?.changePercentage | number:'1.1-1' }}%</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-content">
+          <div class="summary-icon">
+            <mat-icon>business</mat-icon>
+          </div>
+          <div class="summary-details">
+            <h3>{{ occupancyReport.occupiedSpaces }}/{{ occupancyReport.totalSpaces }}</h3>
+            <p>Occupied Spaces</p>
+            <div class="additional-info">
+              <span>{{ (occupancyReport.occupiedSpaces / occupancyReport.totalSpaces * 100) | number:'1.0-0' }}% Utilization</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-content">
+          <div class="summary-icon">
+            <mat-icon>attach_money</mat-icon>
+          </div>
+          <div class="summary-details">
+            <h3>{{ occupancyReport.summary?.additionalMetrics?.['Total Revenue'] }}</h3>
+            <p>Total Revenue</p>
+            <div class="additional-info">
+              <span>{{ occupancyReport.summary?.additionalMetrics?.['Best Performing'] }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Occupancy Rate by Space</mat-card-title>
+          <mat-card-subtitle>Individual space performance comparison</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrapper">
+            <canvas 
+              baseChart
+              [data]="barChartData"
+              [options]="barChartOptions"
+              [type]="barChartType">
+            </canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="chart-container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Overall Occupancy Distribution</mat-card-title>
+          <mat-card-subtitle>Total occupied vs vacant days</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrapper">
+            <canvas 
+              baseChart
+              [data]="doughnutChartData"
+              [options]="doughnutChartOptions"
+              [type]="doughnutChartType">
+            </canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Detailed Table -->
+  <div class="table-section">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Detailed Occupancy Data</mat-card-title>
+        <mat-card-subtitle>Complete breakdown by space</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="table-container">
+          <table class="occupancy-table">
+            <thead>
+              <tr>
+                <th>Space Name</th>
+                <th>Total Days</th>
+                <th>Occupied Days</th>
+                <th>Occupancy Rate</th>
+                <th>Revenue</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let space of occupancyReport.occupancyData">
+                <td class="space-name">{{ space.spaceName }}</td>
+                <td>{{ space.totalDays }}</td>
+                <td>{{ space.occupiedDays }}</td>
+                <td>
+                  <div class="occupancy-rate">
+                    <span [ngClass]="{
+                      'high-occupancy': space.occupancyRate >= 90,
+                      'medium-occupancy': space.occupancyRate >= 80 && space.occupancyRate < 90,
+                      'low-occupancy': space.occupancyRate < 80
+                    }">
+                      {{ space.occupancyRate | number:'1.1-1' }}%
+                    </span>
+                  </div>
+                </td>
+                <td class="revenue">${{ space.revenue | number:'1.0-0' }}</td>
+                <td>
+                  <span class="status-badge" [ngClass]="{
+                    'status-excellent': space.occupancyRate >= 90,
+                    'status-good': space.occupancyRate >= 80 && space.occupancyRate < 90,
+                    'status-needs-attention': space.occupancyRate < 80
+                  }">
+                    {{ space.occupancyRate >= 90 ? 'Excellent' : 
+                       space.occupancyRate >= 80 ? 'Good' : 'Needs Attention' }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div class="loading-container" *ngIf="isLoading">
+  <mat-spinner diameter="40"></mat-spinner>
+  <p>Loading occupancy data...</p>
+</div>

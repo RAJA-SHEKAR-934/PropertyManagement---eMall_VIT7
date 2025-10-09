@@ -1,0 +1,150 @@
+.event-dialog {
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 16px 0;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 24px;
+    
+    h2 {
+      margin: 0;
+      color: #333;
+      font-weight: 500;
+    }
+  }
+  
+  .event-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 400px;
+    
+    .full-width {
+      width: 100%;
+    }
+    
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+      
+      mat-checkbox {
+        color: #1976d2;
+      }
+    }
+    
+    .date-time-row {
+      display: flex;
+      gap: 16px;
+      
+      .date-field {
+        flex: 1;
+      }
+    }
+    
+    mat-form-field {
+      .mat-mdc-form-field-subscript-wrapper {
+        margin-top: 4px;
+      }
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+  }
+  
+  .dialog-actions {
+    padding: 16px 0 0 0;
+    margin-top: 24px;
+    border-top: 1px solid #e0e0e0;
+    
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      
+      .delete-button {
+        color: #f44336;
+        
+        mat-icon {
+          margin-right: 8px;
+        }
+        
+        &:hover {
+          background-color: rgba(244, 67, 54, 0.1);
+        }
+      }
+      
+      .primary-actions {
+        display: flex;
+        gap: 12px;
+        
+        button {
+          mat-icon {
+            margin-right: 8px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .event-dialog {
+    .event-form {
+      min-width: 300px;
+      
+      .date-time-row {
+        flex-direction: column;
+        gap: 12px;
+        
+        .date-field {
+          width: 100%;
+        }
+      }
+    }
+    
+    .dialog-actions {
+      .action-buttons {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+        
+        .delete-button {
+          order: 2;
+        }
+        
+        .primary-actions {
+          order: 1;
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+}
+
+// Material theme customizations
+::ng-deep {
+  .mat-mdc-dialog-container {
+    .mat-mdc-dialog-surface {
+      border-radius: 8px;
+    }
+  }
+  
+  .mat-mdc-form-field-outline {
+    border-radius: 6px;
+  }
+  
+  .mat-mdc-raised-button {
+    border-radius: 6px;
+    font-weight: 500;
+  }
+  
+  .mat-mdc-outlined-button {
+    border-radius: 6px;
+  }
+}

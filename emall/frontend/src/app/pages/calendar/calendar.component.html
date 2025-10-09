@@ -1,0 +1,41 @@
+<div class="calendar-container">
+  <mat-card class="calendar-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>event</mat-icon>
+        Property Calendar
+      </mat-card-title>
+      <mat-card-subtitle>
+        Manage property schedules, bookings, and maintenance events
+      </mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="calendar-legend mb-4">
+        <div class="legend-item">
+          <div class="legend-color booking"></div>
+          <span>Bookings</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color maintenance"></div>
+          <span>Maintenance</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color inspection"></div>
+          <span>Inspections</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color meeting"></div>
+          <span>Meetings</span>
+        </div>
+      </div>
+
+      <div class="calendar-wrapper">
+        <full-calendar 
+          #calendar
+          [options]="calendarOptions">
+        </full-calendar>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
