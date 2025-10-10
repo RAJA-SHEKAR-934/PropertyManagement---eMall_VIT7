@@ -28,9 +28,9 @@ html {
   scroll-behavior: smooth;
 }
 
-// Focus styles for accessibility
+// Focus styles for accessibility - PropertyMall blue
 *:focus {
-  outline: 2px solid #1976d2;
+  outline: 2px solid #1a73e8;
   outline-offset: 2px;
 }
 
@@ -71,18 +71,73 @@ html {
   animation: skeleton-loading 1.5s infinite;
 }
 
+// PropertyMall utility classes
+.pm-card {
+  background: #f5f7fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.pm-button {
+  background: #1a73e8;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background: #1557b0;
+  }
+}
+
+.pm-text-primary {
+  color: #202124;
+}
+
+.pm-text-secondary {
+  color: #5f6368;
+}
+
+.pm-text-success {
+  color: #34a853;
+}
+
+.pm-text-error {
+  color: #ea4335;
+}
+
+.pm-text-warning {
+  color: #fbbc04;
+}
+
+.pm-bg-light {
+  background-color: #f5f7fa;
+}
+
+.pm-border-warning {
+  border-left: 4px solid #fbbc04;
+}
+
 // Print styles
 @media print {
   .no-print {
     display: none !important;
   }
-  
+
   .mat-toolbar,
   .mat-mdc-fab,
   .mat-mdc-icon-button {
     display: none !important;
   }
-  
+
   .mat-mdc-card {
     box-shadow: none !important;
     border: 1px solid #ddd !important;

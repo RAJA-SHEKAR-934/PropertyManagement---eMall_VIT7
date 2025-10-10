@@ -1,0 +1,381 @@
+# eMall Property Management System - Team Task Allocation
+
+**Project**: eMall Property Management System
+**Date**: 2025-10-10
+**Total Team Members**: 10 (5 Frontend + 5 Backend)
+
+================================================================================
+FRONTEND TEAM (5 Members)
+================================================================================
+
+---
+[F1] Frontend Developer 1 - Login & Signup Integration
+---
+ASSIGNED TASK: Login & Signup Integration
+- Refine login/signup forms
+- Ensure API connectivity with backend auth endpoints
+- Implement client-side validation (password strength, email format)
+- Handle authentication errors and success messages
+
+CONTEXT FILES:
+- LOGIN_SIGNUP_VERIFICATION_GUIDE.md
+- UI_REFINEMENT_SUMMARY.md
+- MATERIAL_THEME_FIX_SUMMARY.md
+
+RESPONSIBILITIES:
+- Files: emall/frontend/src/app/pages/login/
+- Files: emall/frontend/src/app/pages/signup/
+- Service: emall/frontend/src/app/core/services/auth.service.ts
+
+DEPENDENCIES:
+- Backend B1 (Authentication API must be working)
+- JWT token handling
+- User registration endpoint: POST /api/auth/register
+- Login endpoint: POST /api/auth/login
+
+STATUS: Login works, signup has bcrypt password hash compatibility issue
+NEXT STEPS: Fix password hash format, test end-to-end auth flow
+
+---
+[F2] Frontend Developer 2 - Dashboard & Reports
+---
+ASSIGNED TASK: Dashboard & Reports Enhancement
+- Enhance dashboard charts (line, doughnut, bar)
+- Ensure real-time data binding from /api/dashboard/stats
+- Fix any chart rendering issues
+- Improve KPI card animations and loading states
+
+CONTEXT FILES:
+- DATA_INTEGRATION_SUMMARY.md
+- DATABASE_POPULATION_SUMMARY.md
+- PROPERTYMALL_INTEGRATION_PHASE3.md
+
+RESPONSIBILITIES:
+- Files: emall/frontend/src/app/pages/dashboard/
+- Files: emall/frontend/src/app/pages/reports/
+- Service: emall/frontend/src/app/core/services/dashboard.service.ts
+- Charts: Chart.js integration with ng2-charts
+
+DEPENDENCIES:
+- Backend B4 (Dashboard API /api/dashboard/stats)
+- Chart.js 4.5, ng2-charts 5.0.4
+- Database seed data (Backend B2)
+
+STATUS: Dashboard charts implemented, backend API ready
+NEXT STEPS: Test with live data, ensure responsive charts
+
+---
+[F3] Frontend Developer 3 - Calendar Module
+---
+ASSIGNED TASK: Calendar Module Enhancement
+- Fix UI inconsistencies in calendar view
+- Sync calendar events with backend booking data
+- Implement date picker integration
+- Handle booking creation/editing from calendar
+
+CONTEXT FILES:
+- FRONTEND_INTEGRATION_SUMMARY.md
+- MATERIAL_THEME_FIX_SUMMARY.md
+
+RESPONSIBILITIES:
+- Files: emall/frontend/src/app/pages/calendar/ (lazy-loaded module)
+- Integration with booking API
+- Material datepicker theming
+
+DEPENDENCIES:
+- Backend B3 (Booking CRUD endpoints)
+- Material theme overrides
+- Date/time handling libraries
+
+STATUS: Calendar module exists, needs UI consistency fixes
+NEXT STEPS: Apply PropertyMall theme, sync with bookings API
+
+---
+[F4] Frontend Developer 4 - Global Styling & Theme
+---
+ASSIGNED TASK: Global Styling & Theme Consistency
+- Ensure PropertyMall theme across all pages
+- Fix any dark theme issues with Material components
+- Update spacing, shadows, hover effects
+- Maintain design system consistency
+
+CONTEXT FILES:
+- MATERIAL_THEME_FIX_SUMMARY.md
+- PROPERTYMALL_INTEGRATION_COMPLETE.md
+- PROPERTYMALL_INTEGRATION_PHASE1.md (Sidebar)
+- PROPERTYMALL_INTEGRATION_PHASE2.md (Header)
+- PROPERTYMALL_INTEGRATION_PHASE4.md (Global Theme)
+- UI_REFINEMENT_SUMMARY.md
+
+RESPONSIBILITIES:
+- Files: emall/frontend/src/app/shared/styles/
+- File: emall/frontend/src/app/shared/styles/material-theme-overrides.scss
+- File: emall/frontend/src/styles.scss
+- All page-level SCSS files
+
+DEPENDENCIES:
+- None (independent styling task)
+
+STATUS: Material theme fixed to light PropertyMall design
+NEXT STEPS: Verify all pages follow design system, document color palette
+
+---
+[F5] Frontend Developer 5 - UI Testing & QA
+---
+ASSIGNED TASK: UI Testing & Bug Fixing
+- Verify responsiveness (mobile, tablet, desktop)
+- Cross-browser compatibility testing (Chrome, Firefox, Safari, Edge)
+- Fix any layout issues or broken buttons
+- Test all user flows (login → dashboard → CRUD operations)
+
+CONTEXT FILES:
+- QUICK_START_TESTING.md
+- LOGIN_SIGNUP_VERIFICATION_GUIDE.md
+- All integration summaries
+
+RESPONSIBILITIES:
+- Manual testing of all pages
+- Browser DevTools debugging
+- Accessibility testing (WCAG 2.1 AA)
+- Performance testing (Lighthouse scores)
+
+DEPENDENCIES:
+- All frontend developers (F1-F4)
+- Backend API must be running
+
+STATUS: Build succeeds, some budget warnings (acceptable)
+NEXT STEPS: Comprehensive testing, create bug report document
+
+================================================================================
+BACKEND TEAM (5 Members)
+================================================================================
+
+---
+[B1] Backend Developer 1 - Authentication & JWT
+---
+ASSIGNED TASK: Authentication & JWT Management
+- Validate user roles (ADMIN, MARKETING_STAFF, SPACE_OWNER)
+- Improve token handling and refresh logic
+- Fix bcrypt password hash compatibility ($2b vs $2a)
+- Secure endpoints with @PreAuthorize
+
+CONTEXT FILES:
+- LOGIN_SIGNUP_VERIFICATION_GUIDE.md
+- DATABASE_POPULATION_SUMMARY.md
+
+RESPONSIBILITIES:
+- Package: emall/backend/src/main/java/com/emall/auth/
+- Files: AuthController.java, AuthService.java, JwtUtil.java
+- Security config: SecurityConfig.java
+- User entity and repository
+
+DEPENDENCIES:
+- Database B2 (user seed data)
+- Frontend F1 (login/signup UI)
+
+STATUS: JWT auth working, password hash format issue exists
+NEXT STEPS: Fix BCrypt hash in migrations, test with all user roles
+
+---
+[B2] Backend Developer 2 - Database Layer & Seed Data
+---
+ASSIGNED TASK: Database Layer Optimization
+- Maintain seed sample data in migrations
+- Optimize JPA queries for performance
+- Add database indexes where needed
+- Ensure Flyway migrations work smoothly
+
+CONTEXT FILES:
+- DATABASE_POPULATION_SUMMARY.md
+- DATA_INTEGRATION_SUMMARY.md
+
+RESPONSIBILITIES:
+- Files: emall/backend/src/main/resources/db/migration/sqlite/
+- Migrations: V1, V2, V3 (seed data)
+- All JPA entities in emall/backend/src/main/java/com/emall/modules/
+- Repositories
+
+DEPENDENCIES:
+- None (foundational work)
+
+STATUS: 3 migrations applied, seed data populated (4 orgs, 9 users, 15 spaces, 12 bookings)
+NEXT STEPS: Add more sample data if needed, optimize queries
+
+---
+[B3] Backend Developer 3 - API Endpoints (CRUD)
+---
+ASSIGNED TASK: API Endpoints Maintenance
+- Maintain CRUD for properties/spaces
+- Users management endpoints
+- Bookings API
+- Complaints API
+- Ensure proper error handling and validation
+
+CONTEXT FILES:
+- DATA_INTEGRATION_SUMMARY.md (API documentation)
+- README.md (API endpoint list)
+
+RESPONSIBILITIES:
+- Controllers in: emall/backend/src/main/java/com/emall/modules/
+  - user/controller/
+  - organization/controller/
+  - space/controller/
+  - booking/controller/
+  - complaint/controller/
+- DTOs and request/response models
+- API response wrapper: ApiResponse.java
+
+DEPENDENCIES:
+- Database B2 (entities must be ready)
+- Authentication B1 (secure endpoints)
+- Frontend F1-F5 (API consumers)
+
+STATUS: Basic CRUD implemented for users, orgs
+NEXT STEPS: Complete booking/complaint endpoints, add pagination
+
+---
+[B4] Backend Developer 4 - Reporting & Analytics
+---
+ASSIGNED TASK: Reporting & Analytics Backend
+- Implement backend logic for dashboard stats
+- Create aggregation queries for KPIs
+- Revenue trend calculations
+- Space utilization metrics
+- Complaint resolution statistics
+
+CONTEXT FILES:
+- DATA_INTEGRATION_SUMMARY.md
+- DATABASE_POPULATION_SUMMARY.md
+
+RESPONSIBILITIES:
+- Package: emall/backend/src/main/java/com/emall/modules/dashboard/
+- Files: DashboardController.java, DashboardService.java, DashboardStats.java
+- Endpoint: GET /api/dashboard/stats
+- JPA queries with EntityManager
+
+DEPENDENCIES:
+- Database B2 (seed data for testing)
+- Frontend F2 (dashboard consumer)
+
+STATUS: Dashboard API implemented, returns KPIs and chart data
+NEXT STEPS: Add more analytics endpoints (reports, filters)
+
+---
+[B5] Backend Developer 5 - Deployment & Monitoring
+---
+ASSIGNED TASK: Deployment & Environment Configuration
+- Configure environment variables for dev/prod
+- Setup logging (SLF4J, Logback)
+- Health check endpoints (/actuator/health)
+- Database connection pooling optimization
+- Prepare deployment scripts
+
+CONTEXT FILES:
+- README.md (Deployment section)
+- cleanup_summary.md (Project structure)
+
+RESPONSIBILITIES:
+- Files: emall/backend/src/main/resources/application.yml
+- Actuator configuration
+- Logging configuration
+- Docker/deployment scripts (if needed)
+- Environment-specific configs
+
+DEPENDENCIES:
+- All backend developers (B1-B4)
+- DevOps/infrastructure team
+
+STATUS: Development config working (SQLite), health check enabled
+NEXT STEPS: Create production config (MySQL), add monitoring
+
+================================================================================
+PROJECT CONTEXT SUMMARY
+================================================================================
+
+TECH STACK:
+- Backend: Spring Boot 3.5.5, Java 17, SQLite (dev), MySQL (prod)
+- Frontend: Angular 17, TailwindCSS 3.4, Angular Material 17, Chart.js 4.5
+- Auth: JWT tokens, role-based access control
+
+API ENDPOINTS:
+- Backend runs on: http://localhost:8081
+- Frontend runs on: http://localhost:4200
+- API base: http://localhost:8081/api
+
+DEFAULT CREDENTIALS:
+- Admin: admin@emall.local / test123
+- Test users: see DATABASE_POPULATION_SUMMARY.md (all password: test123)
+
+CURRENT STATUS:
+✅ Database populated with seed data
+✅ Dashboard API implemented with charts
+✅ Material theme fixed to light PropertyMall design
+✅ Login/signup UI complete
+⚠️  Password hash compatibility issue (needs fix)
+⚠️  Calendar module needs UI consistency
+⚠️  Reports page needs full implementation
+
+DEPENDENCIES MAP:
+- Frontend F1 ← depends on → Backend B1 (Auth API)
+- Frontend F2 ← depends on → Backend B4 (Dashboard API)
+- Frontend F3 ← depends on → Backend B3 (Booking API)
+- Frontend F4 → Independent (styling only)
+- Frontend F5 ← depends on → All (testing)
+- Backend B1 ← depends on → Backend B2 (User data)
+- Backend B2 → Independent (foundational)
+- Backend B3 ← depends on → Backend B1, B2
+- Backend B4 ← depends on → Backend B2
+- Backend B5 ← depends on → All backend (deployment)
+
+================================================================================
+NEXT STEPS FOR TEAM
+================================================================================
+
+IMMEDIATE PRIORITIES (Week 1):
+1. B1: Fix BCrypt password hash issue ($2b → $2a)
+2. F1: Test login/signup with fixed passwords
+3. B3: Complete booking CRUD endpoints
+4. F3: Sync calendar with booking API
+5. F5: Cross-browser testing and bug report
+
+MEDIUM TERM (Week 2-3):
+1. B4: Add more analytics endpoints (custom date ranges, filters)
+2. F2: Enhance dashboard with filters and drill-down
+3. B5: Setup production environment (MySQL, logging)
+4. F4: Document design system and component library
+5. All: Code review and refactoring
+
+LONG TERM (Week 4+):
+1. Performance optimization
+2. Security audit
+3. User acceptance testing
+4. Production deployment
+5. Monitoring and alerting setup
+
+================================================================================
+COMMUNICATION CHANNELS
+================================================================================
+
+DAILY STANDUP: 10:00 AM (15 minutes)
+- What did you do yesterday?
+- What will you do today?
+- Any blockers?
+
+CODE REVIEWS: Required before merging to main
+- Frontend reviews: F4 (lead reviewer)
+- Backend reviews: B2 (lead reviewer)
+
+DOCUMENTATION: Update progress docs in .claude/progress/ after major changes
+
+ISSUE TRACKING: Use GitHub Issues or Jira
+- Bug: [BUG] prefix
+- Feature: [FEAT] prefix
+- Enhancement: [ENH] prefix
+
+================================================================================
+END OF TEAM TASK ALLOCATION
+================================================================================
+
+Generated: 2025-10-10
+Project: eMall Property Management System
+Repository: PropertyManagement---eMall_VIT7

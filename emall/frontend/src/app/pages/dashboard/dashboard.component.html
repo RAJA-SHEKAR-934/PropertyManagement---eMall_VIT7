@@ -1,37 +1,129 @@
-<div class="space-y-6">
-  <div class="grid gap-4 md:grid-cols-2">
-    <mat-card class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
-      <mat-card-header>
-        <mat-card-title>Welcome back</mat-card-title>
-      </mat-card-header>
+<div class="dashboard-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Welcome to eMall Property Management System</p>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card" *ngFor="let kpi of kpiMetrics()" [class.loading]="kpi.loading">
+      <div class="kpi-icon" [style.background-color]="kpi.color">
+        <mat-icon *ngIf="!kpi.loading">{{ kpi.icon }}</mat-icon>
+        <mat-spinner *ngIf="kpi.loading" diameter="24" [style.color]="'white'"></mat-spinner>
+      </div>
+      <div class="kpi-content">
+        <h3 class="kpi-label">{{ kpi.label }}</h3>
+        <p class="kpi-value" [class.skeleton]="kpi.loading">{{ kpi.value }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section" *ngIf="!loading()">
+    <div class="charts-grid">
+      <!-- Revenue Trend Chart -->
+      <mat-card class="chart-card">
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas
+              baseChart
+              [data]="revenueChartData()"
+              [options]="revenueChartOptions"
+              type="line">
+            </canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Space Utilization Chart -->
+      <mat-card class="chart-card">
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas
+              baseChart
+              [data]="utilizationChartData()"
+              [options]="utilizationChartOptions"
+              type="doughnut">
+            </canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Complaint Status Chart -->
+      <mat-card class="chart-card">
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas
+              baseChart
+              [data]="complaintChartData()"
+              [options]="complaintChartOptions"
+              type="bar">
+            </canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Loading State for Charts -->
+  <div class="charts-loading" *ngIf="loading()">
+    <mat-card class="loading-card">
       <mat-card-content>
-        <div *ngIf="authService.currentUser$ | async as user" class="space-y-2">
-          <div class="text-2xl font-semibold">{{ user.firstName }} {{ user.lastName }}</div>
-          <div class="opacity-90">Roles: {{ user.roles.join(', ') }}</div>
-          <div class="opacity-80" *ngIf="user.organizationName">Organization: {{ user.organizationName }}</div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-    <mat-card>
-      <mat-card-content>
-        <div class="text-lg font-medium mb-2">System status</div>
-        <p class="text-slate-600">All core services are operational.</p>
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Loading dashboard data...</p>
       </mat-card-content>
     </mat-card>
   </div>
 
-  <div class="grid gap-4 md:grid-cols-2">
-    <ng-container *ngFor="let card of featureCards">
-      <mat-card *ngIf="canAccess(card)" class="flex flex-col justify-between">
-        <mat-card-header>
-          <mat-icon mat-card-avatar>{{ card.icon }}</mat-icon>
-          <mat-card-title>{{ card.title }}</mat-card-title>
-          <mat-card-subtitle>{{ card.description }}</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-actions>
-          <a mat-stroked-button color="primary" [routerLink]="card.link">Open</a>
-        </mat-card-actions>
-      </mat-card>
-    </ng-container>
+  <!-- Feature Cards -->
+  <div class="features-section">
+    <h2 class="section-title">Quick Actions</h2>
+    <div class="feature-grid">
+      <ng-container *ngFor="let card of featureCards">
+        <mat-card *ngIf="canAccess(card)" class="feature-card">
+          <mat-card-header>
+            <div class="feature-icon" mat-card-avatar>
+              <mat-icon>{{ card.icon }}</mat-icon>
+            </div>
+            <mat-card-title>{{ card.title }}</mat-card-title>
+            <mat-card-subtitle>{{ card.description }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-actions>
+            <a mat-raised-button color="primary" [routerLink]="card.link">
+              Open
+              <mat-icon class="ml-1">arrow_forward</mat-icon>
+            </a>
+          </mat-card-actions>
+        </mat-card>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- System Status -->
+  <div class="system-status">
+    <mat-card>
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="status-icon">verified</mat-icon>
+        <mat-card-title>System Status</mat-card-title>
+        <mat-card-subtitle>All services operational</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="authService.currentUser$ | async as user" class="user-info-card">
+          <div class="info-row">
+            <span class="info-label">User:</span>
+            <span class="info-value">{{ user.firstName }} {{ user.lastName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Roles:</span>
+            <span class="info-value">{{ user.roles.join(', ') }}</span>
+          </div>
+          <div class="info-row" *ngIf="user.organizationName">
+            <span class="info-label">Organization:</span>
+            <span class="info-value">{{ user.organizationName }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
   </div>
 </div>

@@ -1,0 +1,46 @@
+<div class="sidebar-container">
+  <!-- Logo/Brand Section - PropertyMall Style -->
+  <div class="sidebar-header">
+    <div class="brand">
+      <h2 class="brand-title">Property Emall</h2>
+    </div>
+  </div>
+
+  <!-- Navigation Links - PropertyMall Style with Emojis -->
+  <nav class="sidebar-nav">
+    <mat-nav-list>
+      <a
+        *ngFor="let link of navLinks"
+        mat-list-item
+        [routerLink]="link.path"
+        routerLinkActive="active-link"
+        [class.hidden]="!canShow(link)"
+        (click)="onNavigate()"
+        class="nav-item"
+      >
+        <span matListItemTitle>{{ link.label }}</span>
+      </a>
+    </mat-nav-list>
+  </nav>
+
+  <!-- User Section - PropertyMall Style -->
+  <div class="sidebar-footer" *ngIf="authService.currentUser$ | async as user">
+    <div class="user-info">
+      <div class="user-avatar">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <div class="user-details">
+        <div class="user-name">{{ user.firstName }} {{ user.lastName }}</div>
+        <div class="user-role">{{ user.roles.join(', ') }}</div>
+      </div>
+    </div>
+
+    <button
+      mat-list-item
+      (click)="logout()"
+      class="logout-button"
+    >
+      <span matListItemTitle>Logout</span>
+    </button>
+  </div>
+</div>

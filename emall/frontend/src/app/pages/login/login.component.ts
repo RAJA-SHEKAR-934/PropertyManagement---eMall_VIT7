@@ -35,6 +35,7 @@ export class LoginComponent {
   private readonly snackBar = inject(MatSnackBar);
 
   loading = false;
+  passwordVisible = false; // Password visibility toggle
 
   readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -45,6 +46,10 @@ export class LoginComponent {
     if (this.authService.currentUser) {
       this.router.navigate(['/dashboard']);
     }
+  }
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible = !this.passwordVisible;
   }
 
   submit(): void {

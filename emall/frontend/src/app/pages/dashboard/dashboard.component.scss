@@ -1,1 +1,468 @@
+.dashboard-container {
+  max-width: 100%;
+  padding: 20px;
+  font-family: 'Roboto', Arial, sans-serif;
+}
 
+.page-header {
+  margin-bottom: 32px;
+
+  .page-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0e1114;
+    margin: 0 0 8px 0;
+    transition: transform 0.3s, color 0.3s;
+
+    &:hover {
+      transform: scale(1.01);
+      color: #1557b0;
+    }
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+    color: #666;
+    margin: 0;
+  }
+}
+
+// KPI Cards Grid - PropertyMall Style
+.kpi-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #f5f7fa; // PropertyMall background
+  padding: 20px;
+  border-radius: 8px;
+  width: calc(25% - 15px); // 4 cards per row
+  min-width: 200px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-5px); // PropertyMall lift effect
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); // Deeper shadow
+  }
+
+  &.loading {
+    opacity: 0.7;
+  }
+
+  .kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-bottom: 8px;
+
+    mat-icon {
+      color: white;
+      font-size: 24px;
+    }
+  }
+
+  .kpi-content {
+    width: 100%;
+    text-align: center;
+
+    .kpi-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5f6368; // PropertyMall label color
+      margin: 0 0 8px 0;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #202124; // PropertyMall value color
+      margin: 8px 0;
+      line-height: 1.2;
+    }
+
+    .kpi-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: normal;
+      padding: 0;
+      border-radius: 0;
+      color: #34a853; // PropertyMall green for positive trends
+      background-color: transparent;
+
+      &.positive {
+        color: #34a853;
+        background-color: transparent;
+      }
+
+      &.negative {
+        color: #ea4335; // PropertyMall red
+        background-color: transparent;
+      }
+
+      .trend-icon {
+        display: none; // Hide trend icons
+      }
+    }
+  }
+
+  // PropertyMall alert style (yellow left border)
+  &.alert {
+    border-left: 4px solid #fbbc04;
+  }
+}
+
+// Features Section - PropertyMall Style
+.features-section {
+  margin-bottom: 40px;
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0e1114;
+    margin: 0 0 20px 0;
+  }
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  background: #f5f7fa; // PropertyMall card background
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-5px); // PropertyMall lift effect
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .mat-mdc-card-header {
+    padding-bottom: 16px;
+
+    .feature-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: #1a73e8; // PropertyMall blue
+      border-radius: 8px;
+
+      mat-icon {
+        color: #ffffff;
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+
+  .mat-mdc-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #202124;
+  }
+
+  .mat-mdc-card-subtitle {
+    font-size: 0.875rem;
+    margin-top: 4px;
+    color: #5f6368;
+  }
+
+  .mat-mdc-card-actions {
+    padding: 16px;
+    border-top: 1px solid #e0e0e0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1a73e8; // PropertyMall blue button
+      color: white;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background: #1557b0; // Darker on hover
+      }
+
+      .mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+}
+
+// System Status - PropertyMall Style
+.system-status {
+  margin-top: 40px;
+
+  .mat-mdc-card {
+    background: #f5f7fa; // PropertyMall card background
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .status-icon {
+      background-color: #4caf50;
+      color: #ffffff;
+    }
+
+    .mat-mdc-card-header {
+      .mat-mdc-card-title {
+        color: #1a73e8; // PropertyMall blue for section titles
+      }
+    }
+
+    .user-info-card {
+      padding-top: 16px;
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #e0e0e0;
+        transition: background-color 0.3s, transform 0.3s;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:hover {
+          background-color: #e0e8f5; // PropertyMall light blue hover
+          transform: translateX(5px); // Slight shift on hover
+        }
+
+        .info-label {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: #5f6368; // PropertyMall gray
+        }
+
+        .info-value {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #202124; // PropertyMall dark text
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design - PropertyMall Style
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  .page-header {
+    margin-bottom: 24px;
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+
+    .page-subtitle {
+      font-size: 0.875rem;
+    }
+  }
+
+  .kpi-grid {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .kpi-card {
+    width: 100%;
+    padding: 16px;
+
+    .kpi-content {
+      .kpi-value {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .features-section {
+    .section-title {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .kpi-grid {
+    flex-wrap: wrap;
+  }
+
+  .kpi-card {
+    width: calc(50% - 10px); // 2 cards per row on tablet
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .kpi-card {
+    width: calc(25% - 15px); // 4 cards per row on desktop
+  }
+}
+
+// Charts Section
+.charts-section {
+  margin-bottom: 40px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.chart-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .mat-mdc-card-content {
+    padding: 20px;
+  }
+
+  .chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+
+    canvas {
+      max-height: 100%;
+    }
+  }
+}
+
+// Loading States
+.charts-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  margin-bottom: 40px;
+
+  .loading-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    text-align: center;
+
+    .mat-mdc-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+
+      p {
+        margin: 0;
+        color: #5f6368;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// Skeleton Loading Animation
+.skeleton {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0.5) 60%,
+      rgba(255, 255, 255, 0)
+    );
+    animation: shimmer 2s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// Responsive Charts
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .chart-card {
+    .chart-container {
+      height: 250px;
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .charts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1201px) {
+  .charts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
