@@ -16,7 +16,7 @@ server:
 
 emall:
   auth:
-    allow-self-register: false
+    allow-self-register: true
     jwt-exp-minutes: ${JWT_EXP_MINUTES:60}
 
 ---
