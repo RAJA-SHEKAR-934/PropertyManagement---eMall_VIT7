@@ -97,7 +97,8 @@ public class TestController {
                 userInfo.put("firstName", user.getFirstName());
                 userInfo.put("lastName", user.getLastName());
                 userInfo.put("status", user.getStatus());
-                userInfo.put("roles", user.getUserRoles().stream().map(userRole -> userRole.getRole().getCode()).toList());
+                userInfo.put("roles", user.getUserRoles().stream().map(userRole -> userRole.getRole().getCode().toString()).toList());
+                userInfo.put("organizationName", user.getOrganization() != null ? user.getOrganization().getName() : null);
                 return userInfo;
             }).toList());
             
@@ -106,6 +107,54 @@ public class TestController {
         } catch (Exception e) {
             response.put("status", "ERROR");
             response.put("message", "Failed to list users: " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(response);
+        }
+    }
+
+    @PostMapping("/fix-passwords")
+    @Transactional
+    public ResponseEntity<Map<String, Object>> fixPasswords() {
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            // Fix admin password
+            var adminUser = userRepository.findByEmail("admin@emall.local");
+            if (adminUser.isPresent()) {
+                User admin = adminUser.get();
+                admin.setPasswordHash(passwordEncoder.encode("Admin@123"));
+                userRepository.save(admin);
+                response.put("admin", "Password fixed for admin@emall.local");
+            }
+            
+            // Fix test user passwords
+            String[] testEmails = {"test1@gmail.com", "test2@gmail.com", "test3@gmail.com"};
+            int fixedCount = 0;
+            
+            for (String email : testEmails) {
+                var testUser = userRepository.findByEmail(email);
+                if (testUser.isPresent()) {
+                    User user = testUser.get();
+                    user.setPasswordHash(passwordEncoder.encode("Test@123"));
+                    userRepository.save(user);
+                    fixedCount++;
+                }
+            }
+            
+            response.put("status", "SUCCESS");
+            response.put("message", "Passwords fixed successfully");
+            response.put("testUsersFixed", fixedCount);
+            response.put("credentials", Map.of(
+                "admin", "admin@emall.local / Admin@123",
+                "testUsers", "test1@gmail.com, test2@gmail.com, test3@gmail.com / Test@123"
+            ));
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (Exception e) {
+            response.put("status", "ERROR");
+            response.put("message", "Failed to fix passwords: " + e.getMessage());
+            e.printStackTrace();
             return ResponseEntity.status(500).body(response);
         }
     }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -157,7 +157,7 @@ export class ComplaintFormDialogComponent {
       next: (response) => {
         this.snackBar.open(response.message || 'Complaint saved successfully', undefined, { duration: 3000 });
         this.dialogRef.closeAll();
-        window.location.reload();
+        // Signal success to parent component instead of page reload
       },
       error: (error) => {
         const errorMessage = error.error?.message || 'Failed to save complaint';
@@ -175,7 +175,7 @@ export class ComplaintFormDialogComponent {
   templateUrl: './complaints.component.html',
   styleUrl: './complaints.component.scss'
 })
-export class ComplaintsComponent {
+export class ComplaintsComponent implements OnInit {
   private readonly complaintApi = inject(ComplaintApiService);
   private readonly dialog = inject(MatDialog);
 
@@ -183,7 +183,9 @@ export class ComplaintsComponent {
   readonly loading = signal(false);
   readonly complaints = signal<Complaint[]>([]);
 
-  constructor() {
+  ngOnInit() {
+    // Load data in ngOnInit instead of constructor
+    // This ensures the component is fully initialized and auth guard has completed
     this.loadComplaints();
   }
 
@@ -193,7 +195,10 @@ export class ComplaintsComponent {
       finalize(() => this.loading.set(false))
     ).subscribe({
       next: (response) => this.complaints.set(response.data),
-      error: () => this.complaints.set([])
+      error: (error) => {
+        console.error('Failed to load complaints:', error);
+        this.complaints.set([]);
+      }
     });
   }
 
@@ -204,6 +209,11 @@ export class ComplaintsComponent {
     });
     const instance = dialogRef.componentInstance as ComplaintFormDialogComponent;
     instance.setData();
+
+    // Reload complaints when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadComplaints();
+    });
   }
 
   openEditDialog(complaint: Complaint): void {
@@ -213,6 +223,11 @@ export class ComplaintsComponent {
     });
     const instance = dialogRef.componentInstance as ComplaintFormDialogComponent;
     instance.setData(complaint);
+
+    // Reload complaints when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadComplaints();
+    });
   }
 
   getStatusClass(status: string): string {

@@ -73,4 +73,14 @@ public class TestDataController {
             return ApiResponse.error("Error in system test: " + e.getMessage());
         }
     }
+
+    @GetMapping("/orgs-public")
+    public ApiResponse<?> testOrganizationsPublic() {
+        try {
+            var orgs = orgService.listOrganizations();
+            return ApiResponse.ok(orgs, "Organizations retrieved successfully (public). Count: " + orgs.size());
+        } catch (Exception e) {
+            return ApiResponse.error("Error retrieving organizations (public): " + e.getMessage());
+        }
+    }
 }

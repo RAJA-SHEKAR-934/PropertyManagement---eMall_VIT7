@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -151,7 +151,7 @@ export class SpaceFormDialogComponent {
       next: (response) => {
         this.snackBar.open(response.message || 'Space saved successfully', undefined, { duration: 3000 });
         this.dialogRef.closeAll();
-        window.location.reload();
+        // Signal success to parent component instead of page reload
       },
       error: (error) => {
         const errorMessage = error.error?.message || 'Failed to save space';
@@ -169,7 +169,7 @@ export class SpaceFormDialogComponent {
   templateUrl: './spaces.component.html',
   styleUrl: './spaces.component.scss'
 })
-export class SpacesComponent {
+export class SpacesComponent implements OnInit {
   private readonly spaceApi = inject(SpaceApiService);
   private readonly dialog = inject(MatDialog);
 
@@ -177,7 +177,9 @@ export class SpacesComponent {
   readonly loading = signal(false);
   readonly spaces = signal<BusinessSpace[]>([]);
 
-  constructor() {
+  ngOnInit() {
+    // Load data in ngOnInit instead of constructor
+    // This ensures the component is fully initialized and auth guard has completed
     this.loadSpaces();
   }
 
@@ -187,7 +189,10 @@ export class SpacesComponent {
       finalize(() => this.loading.set(false))
     ).subscribe({
       next: (response) => this.spaces.set(response.data),
-      error: () => this.spaces.set([])
+      error: (error) => {
+        console.error('Failed to load spaces:', error);
+        this.spaces.set([]);
+      }
     });
   }
 
@@ -198,6 +203,11 @@ export class SpacesComponent {
     });
     const instance = dialogRef.componentInstance as SpaceFormDialogComponent;
     instance.setData();
+
+    // Reload spaces when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadSpaces();
+    });
   }
 
   openEditDialog(space: BusinessSpace): void {
@@ -207,6 +217,11 @@ export class SpacesComponent {
     });
     const instance = dialogRef.componentInstance as SpaceFormDialogComponent;
     instance.setData(space);
+
+    // Reload spaces when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadSpaces();
+    });
   }
 
   getStatusClass(status: string): string {

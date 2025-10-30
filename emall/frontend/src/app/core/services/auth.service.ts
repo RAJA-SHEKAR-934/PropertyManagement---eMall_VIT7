@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, of, switchMap, tap } from 'rxjs';
+import { BehaviorSubject, Observable, of, switchMap, tap, catchError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResponse, LoginPayload, LoginRequest, RegisterRequest } from '../models/auth.model';
 import { RoleCode, UserProfile } from '../models/user.model';
@@ -10,16 +10,13 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly tokenKey = 'emall_access_token';
   private readonly currentUserSubject = new BehaviorSubject<UserProfile | null>(null);
+  private profileLoading = false;
 
   readonly currentUser$ = this.currentUserSubject.asObservable();
 
   constructor() {
-    const token = this.token;
-    if (token) {
-      this.fetchProfile().subscribe({
-        error: () => this.clearSession()
-      });
-    }
+    // Don't auto-fetch profile in constructor - let the guard handle it
+    // This prevents race conditions on page refresh
   }
 
   get currentUser(): UserProfile | null {
@@ -41,9 +38,23 @@ export class AuthService {
   }
 
   fetchProfile(): Observable<UserProfile> {
+    // If already loading, wait for the current request
+    if (this.profileLoading && this.currentUser) {
+      return of(this.currentUser);
+    }
+
+    this.profileLoading = true;
     return this.http.get<ApiResponse<UserProfile>>(`${environment.apiUrl}/api/auth/me`).pipe(
-      tap(response => this.currentUserSubject.next(response.data)),
-      switchMap(response => of(response.data))
+      tap(response => {
+        this.currentUserSubject.next(response.data);
+        this.profileLoading = false;
+      }),
+      switchMap(response => of(response.data)),
+      catchError(error => {
+        this.profileLoading = false;
+        this.clearSession();
+        throw error;
+      })
     );
   }
 

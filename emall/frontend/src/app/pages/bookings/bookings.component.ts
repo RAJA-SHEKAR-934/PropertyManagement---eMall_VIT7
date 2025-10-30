@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -176,7 +176,7 @@ export class BookingFormDialogComponent {
       next: (response) => {
         this.snackBar.open(response.message || 'Booking saved successfully', undefined, { duration: 3000 });
         this.dialogRef.closeAll();
-        window.location.reload();
+        // Signal success to parent component instead of page reload
       },
       error: (error) => {
         const errorMessage = error.error?.message || 'Failed to save booking';
@@ -194,7 +194,7 @@ export class BookingFormDialogComponent {
   templateUrl: './bookings.component.html',
   styleUrl: './bookings.component.scss'
 })
-export class BookingsComponent {
+export class BookingsComponent implements OnInit {
   private readonly bookingApi = inject(BookingApiService);
   private readonly dialog = inject(MatDialog);
 
@@ -202,7 +202,9 @@ export class BookingsComponent {
   readonly loading = signal(false);
   readonly bookings = signal<Booking[]>([]);
 
-  constructor() {
+  ngOnInit() {
+    // Load data in ngOnInit instead of constructor
+    // This ensures the component is fully initialized and auth guard has completed
     this.loadBookings();
   }
 
@@ -212,7 +214,10 @@ export class BookingsComponent {
       finalize(() => this.loading.set(false))
     ).subscribe({
       next: (response) => this.bookings.set(response.data),
-      error: () => this.bookings.set([])
+      error: (error) => {
+        console.error('Failed to load bookings:', error);
+        this.bookings.set([]);
+      }
     });
   }
 
@@ -223,6 +228,11 @@ export class BookingsComponent {
     });
     const instance = dialogRef.componentInstance as BookingFormDialogComponent;
     instance.setData();
+
+    // Reload bookings when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadBookings();
+    });
   }
 
   openEditDialog(booking: Booking): void {
@@ -232,6 +242,11 @@ export class BookingsComponent {
     });
     const instance = dialogRef.componentInstance as BookingFormDialogComponent;
     instance.setData(booking);
+
+    // Reload bookings when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadBookings();
+    });
   }
 
   getStatusClass(status: string): string {

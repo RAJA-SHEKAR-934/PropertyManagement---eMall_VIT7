@@ -19,7 +19,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/orgs")
-@PreAuthorize("hasRole('ADMIN')")
 public class OrgController {
 
     private final OrgService orgService;
@@ -29,23 +28,24 @@ public class OrgController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'MARKETING_STAFF', 'SPACE_OWNER')")
     public ResponseEntity<ApiResponse<List<OrganizationResponse>>> listOrganizations() {
         return ResponseEntity.ok(ApiResponse.ok(orgService.listOrganizations()));
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<OrganizationResponse>> createOrganization(
-        @Valid @RequestBody OrganizationRequest request
-    ) {
+            @Valid @RequestBody OrganizationRequest request) {
         OrganizationResponse response = orgService.createOrganization(request);
         return ResponseEntity.ok(ApiResponse.ok(response, "Organization created"));
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<OrganizationResponse>> updateOrganization(
-        @PathVariable Long id,
-        @Valid @RequestBody OrganizationRequest request
-    ) {
+            @PathVariable Long id,
+            @Valid @RequestBody OrganizationRequest request) {
         OrganizationResponse response = orgService.updateOrganization(id, request);
         return ResponseEntity.ok(ApiResponse.ok(response, "Organization updated"));
     }

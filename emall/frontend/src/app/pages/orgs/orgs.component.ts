@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -118,7 +118,7 @@ export class OrgFormDialogComponent {
       next: (response) => {
         this.snackBar.open(response.message || 'Organization saved successfully', undefined, { duration: 3000 });
         this.dialogRef.closeAll();
-        window.location.reload(); // Reload to refresh the list
+        // Signal success to parent component instead of page reload
       },
       error: (error) => {
         const errorMessage = error.error?.message || 'Failed to save organization';
@@ -136,7 +136,7 @@ export class OrgFormDialogComponent {
   templateUrl: './orgs.component.html',
   styleUrl: './orgs.component.scss'
 })
-export class OrgsComponent {
+export class OrgsComponent implements OnInit {
   private readonly orgApi = inject(OrgApiService);
   private readonly dialog = inject(MatDialog);
 
@@ -144,7 +144,9 @@ export class OrgsComponent {
   readonly loading = signal(false);
   readonly organizations = signal<Organization[]>([]);
 
-  constructor() {
+  ngOnInit() {
+    // Load data in ngOnInit instead of constructor
+    // This ensures the component is fully initialized and auth guard has completed
     this.loadOrganizations();
   }
 
@@ -152,7 +154,13 @@ export class OrgsComponent {
     this.loading.set(true);
     this.orgApi.getOrganizations().pipe(
       finalize(() => this.loading.set(false))
-    ).subscribe(({ data }) => this.organizations.set(data));
+    ).subscribe({
+      next: ({ data }) => this.organizations.set(data),
+      error: (error) => {
+        console.error('Failed to load organizations:', error);
+        this.organizations.set([]);
+      }
+    });
   }
 
   openAddDialog(): void {
@@ -162,6 +170,11 @@ export class OrgsComponent {
     });
     const instance = dialogRef.componentInstance as OrgFormDialogComponent;
     instance.setData();
+
+    // Reload organizations when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadOrganizations();
+    });
   }
 
   openEditDialog(org: Organization): void {
@@ -171,5 +184,10 @@ export class OrgsComponent {
     });
     const instance = dialogRef.componentInstance as OrgFormDialogComponent;
     instance.setData(org);
+
+    // Reload organizations when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      this.loadOrganizations();
+    });
   }
 }
