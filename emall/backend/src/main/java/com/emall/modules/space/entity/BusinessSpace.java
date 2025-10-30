@@ -1,6 +1,5 @@
 package com.emall.modules.space.entity;
 
-import com.emall.common.audit.AuditableEntity;
 import com.emall.modules.org.entity.Organization;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,7 +14,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "business_spaces")
-public class BusinessSpace extends AuditableEntity {
+public class BusinessSpace {
 
     public enum Status {
         AVAILABLE,
