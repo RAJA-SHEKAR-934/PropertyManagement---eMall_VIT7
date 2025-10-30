@@ -113,17 +113,19 @@ export class SignupComponent implements OnInit {
     const firstName = nameParts[0];
     const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : nameParts[0];
 
-    // Prepare signup request (matching Spring Boot User entity structure)
+    // Prepare signup request (matching Spring Boot RegisterRequest DTO)
     const signupRequest = {
       firstName: firstName,
       lastName: lastName,
       email: formValue.email,
       password: formValue.password,
-      roles: ['SPACE_OWNER'] // Default role for signup
+      phoneNumber: null,
+      organizationId: null,
+      roles: ['SPACE_OWNER'] // Backend expects array that gets converted to Set
     };
 
     // Call Spring Boot registration endpoint
-    this.http.post(`${environment.apiUrl}/auth/register`, signupRequest)
+    this.http.post(`${environment.apiUrl}/api/auth/register`, signupRequest)
       .pipe(finalize(() => (this.loading = false)))
       .subscribe({
         next: () => {

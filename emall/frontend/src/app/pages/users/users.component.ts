@@ -3,6 +3,7 @@ import { AsyncPipe, NgIf } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
 import { UserApiService } from '../../core/services/user-api.service';
 import { UserProfile } from '../../core/models/user.model';
 import { finalize } from 'rxjs';
@@ -11,7 +12,7 @@ import { finalize } from 'rxjs';
   selector: 'app-users',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatTableModule, MatPaginatorModule, MatProgressSpinnerModule, NgIf, AsyncPipe],
+  imports: [MatTableModule, MatPaginatorModule, MatProgressSpinnerModule, MatIconModule, NgIf, AsyncPipe],
   templateUrl: './users.component.html',
   styleUrl: './users.component.scss'
 })

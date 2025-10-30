@@ -42,43 +42,50 @@ eMall is a full-stack property management system that enables mall operators to 
 - **Guards**: Route-based role protection
 - **Interceptors**: Automatic token attachment
 
-## 🚀 Setup Instructions
+## 🚀 Quick Start Guide
 
 ### Prerequisites
-- **Java**: JDK 17 or higher
-- **Node.js**: v18 or higher
-- **Maven**: 3.9+ (or use included mvnw)
+- **Java**: JDK 17 or higher ([Download](https://adoptium.net/))
+- **Node.js**: v18 or higher ([Download](https://nodejs.org/))
 - **npm**: 9+ (comes with Node.js)
+- **Git**: For version control ([Download](https://git-scm.com/))
 
-### Backend Setup
+### Step 1: Backend Setup
 
 1. **Navigate to backend directory**:
    ```bash
    cd emall/backend
    ```
 
-2. **Run with Maven** (auto-downloads dependencies):
-   ```bash
-   ./mvnw spring-boot:run
-   ```
+2. **Run the application** (Maven wrapper auto-downloads dependencies):
 
-   Or on Windows:
+   On Windows:
    ```bash
    mvnw.cmd spring-boot:run
    ```
 
+   On Linux/Mac:
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
 3. **Verify backend is running**:
-   - API: http://localhost:8081
+   - API Base URL: http://localhost:8081/api
    - Health Check: http://localhost:8081/actuator/health
+   - You should see: `{"status":"UP"}`
 
-4. **Database Migration**:
-   - Flyway automatically applies migrations on startup
-   - SQLite database created at: `emall/backend/data/emall-dev.sqlite`
-   - Migrations located in: `src/main/resources/db/migration/sqlite/`
+4. **Database Details**:
+   - **Development Profile (default)**: SQLite
+     - Location: `emall/backend/data/emall-dev.sqlite`
+     - Auto-created on first run
+     - Flyway migrations run automatically
+   - **Production Profile**: MySQL 8.0+
+     - Configure in `application.yml` (see Database Configuration section)
+     - Set environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
 
-### Frontend Setup
+### Step 2: Frontend Setup
 
-1. **Navigate to frontend directory**:
+1. **Navigate to frontend directory** (in a new terminal):
    ```bash
    cd emall/frontend
    ```
@@ -87,6 +94,15 @@ eMall is a full-stack property management system that enables mall operators to 
    ```bash
    npm install
    ```
+
+   This installs:
+   - Angular 17.3.0
+   - Angular Material 17.3.10
+   - TailwindCSS 3.4.17
+   - Bootstrap 5.3.8
+   - Chart.js 4.5.0
+   - FullCalendar 6.1.15
+   - And other dependencies
 
 3. **Start development server**:
    ```bash
@@ -98,16 +114,27 @@ eMall is a full-stack property management system that enables mall operators to 
    ng serve
    ```
 
-4. **Access application**:
-   - Frontend: http://localhost:4200
-   - Auto-opens in browser
+4. **Access the application**:
+   - Frontend URL: http://localhost:4200
+   - Browser should auto-open
+   - Backend API calls go to: http://localhost:8081/api
 
 5. **Build for production**:
    ```bash
    npm run build
    ```
 
-   Output: `emall/frontend/dist/frontend/`
+   Output location: `emall/frontend/dist/frontend/browser/`
+
+### Step 3: Login to Application
+
+Use these default credentials:
+
+**Admin Account**:
+- Email: `admin@emall.local`
+- Password: `test123`
+
+See "Default Credentials" section below for more test users.
 
 ## 🔑 Default Credentials
 
@@ -130,29 +157,233 @@ eMall is a full-stack property management system that enables mall operators to 
 - `rahul.mehta@gmail.com` - SPACE_OWNER
 - `kavita.joshi@yahoo.com` - SPACE_OWNER
 
+## 🗄️ Database Configuration
+
+### Development Environment (SQLite)
+
+**Automatic Setup** - No configuration needed!
+- Database Type: SQLite 3.46.1.3
+- Location: `emall/backend/data/emall-dev.sqlite`
+- Driver: `org.sqlite.JDBC`
+- Connection URL: `jdbc:sqlite:./data/emall-dev.sqlite`
+- Flyway Migrations: Auto-run on startup
+- JPA DDL: `none` (Flyway manages schema)
+
+**Configuration** (in `application.yml` under `dev` profile):
+```yaml
+spring:
+  datasource:
+    url: jdbc:sqlite:./data/emall-dev.sqlite
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration/common,classpath:db/migration/{vendor}
+    baseline-on-migrate: true
+```
+
+### Production Environment (MySQL)
+
+**Prerequisites**:
+1. MySQL 8.0+ installed and running
+2. Create database: `CREATE DATABASE emall;`
+3. Create user with permissions
+
+**Configuration** (in `application.yml` under `prod` profile):
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/emall?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: emall
+    password: emall
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration/common,classpath:db/migration/{vendor}
+    baseline-on-migrate: true
+```
+
+**Environment Variables** (recommended for production):
+- `DB_HOST` - Database host (default: localhost)
+- `DB_PORT` - Database port (default: 3306)
+- `DB_NAME` - Database name (default: emall)
+- `DB_USER` - Database username (default: emall)
+- `DB_PASSWORD` - Database password (default: emall)
+
+**Run with Production Profile**:
+```bash
+# Windows
+mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=prod
+
+# Linux/Mac
+./mvnw spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
+### Seed Data (Included)
+
+The database comes pre-populated with sample data:
+- **4 Organizations**: TechHub Mumbai, Retail Paradise Delhi, Creative Studios Bangalore, Food Court Central
+- **9 Users**: 1 admin, 2 marketing staff, 6 space owners
+- **8 Space Types**: Office, Conference Room, Retail Shop, Food Stall, Warehouse, Studio, Cafeteria, Meeting Room
+- **15 Business Spaces**: Various spaces across organizations
+- **12 Bookings**: Mix of past, current, and future bookings
+- **6 Complaints**: Sample maintenance and facility issues
+- **Rate Cards**: Pricing structures by space type and day type (Weekday/Weekend/Holiday)
+- **Invoices & Payments**: Sample financial transactions
+
+**Resetting Database** (Development Only):
+```bash
+# Stop backend, delete database file, restart
+rm emall/backend/data/emall-dev.sqlite
+# Restart backend - Flyway will recreate everything
+```
+
+### Migration Files
+
+Location: `emall/backend/src/main/resources/db/migration/sqlite/`
+
+1. **V1__core_users_roles_org.sql** - Core tables (users, roles, organizations, addresses)
+2. **V2__scaffold_core_catalog.sql** - Business tables (spaces, bookings, complaints, invoices, payments, etc.)
+3. **V3__seed_sample_data.sql** - Sample data for testing and development
+
 ## 🌐 Developer Notes
 
 ### API Configuration
 - **Base URL**: `http://localhost:8081/api`
-- **Authentication Endpoint**: `/auth/login`, `/auth/register`
+- **Server Port**: 8081 (configurable in `application.yml`)
+- **Authentication Endpoints**:
+  - `POST /api/auth/login` - User login
+  - `POST /api/auth/register` - User registration (if enabled)
+  - `GET /api/auth/me` - Get current user
 - **Protected Endpoints**: Require `Authorization: Bearer <token>` header
-- **CORS**: Enabled for `http://localhost:4200`
+- **CORS**: Enabled for `http://localhost:4200` (configurable)
+- **JWT Configuration**:
+  - Secret: Defined in `application.yml` (change for production!)
+  - Expiration: 60 minutes (configurable via `JWT_EXP_MINUTES` env var)
+  - Self-registration: Enabled (configurable via `emall.auth.allow-self-register`)
 
 ### Frontend Configuration
 - **Dev Server**: http://localhost:4200
-- **API Proxy**: Configured in `proxy.conf.json` (if applicable)
-- **Environment**: `src/environments/environment.ts`
+- **API Base URL**: http://localhost:8081/api (configured in `environment.ts`)
+- **Environment Files**:
+  - Development: `src/environments/environment.ts`
+  - Production: `src/environments/environment.prod.ts` (not tracked in git)
+- **Angular CLI**: v17.3.17
+- **TypeScript**: v5.4.2
+- **Node Version**: v18+ required
 
-### Database
-- **Development**: SQLite (file-based, `./data/emall-dev.sqlite`)
-- **Production**: MySQL (configure in `application.yml`)
-- **Seed Data**:
-  - 4 Organizations
-  - 9 Users (1 admin, 2 marketing, 6 space owners)
-  - 15 Business Spaces
-  - 12 Bookings
-  - 6 Complaints
-  - Sample invoices, payments, rate cards
+### Framework & Library Versions
+
+**Backend**:
+- Spring Boot: 3.5.5
+- Java: 17
+- SQLite JDBC: 3.46.1.3
+- MySQL Connector: 8.4.0
+- JJWT: 0.11.5
+- Hibernate Community: 6.5.2.Final
+
+**Frontend**:
+- Angular: 17.3.0
+- Angular Material: 17.3.10
+- Angular CDK: 17.3.10
+- TailwindCSS: 3.4.17
+- Bootstrap: 5.3.8
+- Chart.js: 4.5.0
+- ng2-charts: 5.0.4
+- FullCalendar: 6.1.15
+- RxJS: 7.8.0
+- TypeScript: 5.4.2
+
+## 🏗️ Module Overview
+
+### Fully Implemented Modules
+
+#### 1. Authentication & Authorization Module
+- JWT-based authentication with 60-minute token expiration
+- Role-based access control (ADMIN, MARKETING_STAFF, SPACE_OWNER)
+- Self-registration for space owners
+- Password hashing with BCrypt
+- Protected routes and method-level security
+
+#### 2. Dashboard Module
+- Real-time KPI metrics from database
+- Revenue trend charts (6-month history)
+- Space utilization visualization
+- Complaint status tracking
+- Role-based feature cards
+
+#### 3. User Management Module
+- Complete CRUD operations
+- User-role assignment
+- Organization association
+- Status management (ACTIVE, INACTIVE, SUSPENDED)
+- Admin-only access
+
+#### 4. Organization Management Module
+- Organization CRUD with address management
+- Contact information (email, phone, website)
+- Admin-only creation and deletion
+
+#### 5. **NEW** - Space Management Module
+- **Backend**: Full CRUD API with 8 endpoints
+- **Frontend**: List view, add/edit dialogs, status badges
+- **Features**:
+  - Business space creation and management
+  - Space type categorization (Office, Conference Room, Retail, etc.)
+  - Floor area tracking
+  - Status management (Available, Occupied, Maintenance)
+  - Organization assignment
+  - Responsive table with pagination
+
+#### 6. **NEW** - Bookings System Module
+- **Backend**: Full CRUD API with 6 endpoints
+- **Frontend**: Calendar-friendly booking interface
+- **Features**:
+  - Create and manage space bookings
+  - Date range selection with validation
+  - User and space association
+  - Status workflow (Draft, Confirmed, Cancelled, Completed)
+  - Amount tracking
+  - Date conflict prevention
+
+#### 7. **NEW** - Complaints Management Module
+- **Backend**: Full CRUD API with 6 endpoints
+- **Frontend**: Complaint submission and tracking
+- **Features**:
+  - Submit complaints for organizations
+  - Title and description fields
+  - Status workflow (Open, In Progress, Resolved, Closed)
+  - User association
+  - Priority tracking
+  - Comment system support (entity exists)
+
+#### 8. Calendar Module
+- FullCalendar integration
+- Event creation for bookings, maintenance, meetings
+- Month/Week/Day views
+- Event type color coding
+- **Status**: Frontend complete, ready for booking API integration
+
+#### 9. Reports Module
+- Occupancy reports with charts
+- Revenue analytics
+- Maintenance statistics
+- User activity tracking
+- Export functionality
+- **Status**: Frontend complete, backend stubs provided
 
 ### Key Features Implemented
 
@@ -400,38 +631,74 @@ npm run e2e             # End-to-end tests (if configured)
 
 ## 📝 API Documentation
 
-### Authentication
-- `POST /api/auth/login` - User login (returns JWT)
-- `POST /api/auth/register` - User registration (if enabled)
-- `POST /api/auth/logout` - User logout
+### Authentication Endpoints
+```
+POST   /api/auth/login          - User login (returns JWT token)
+POST   /api/auth/register       - User self-registration (SPACE_OWNER only)
+GET    /api/auth/me             - Get current user profile
+```
 
-### Dashboard
-- `GET /api/dashboard/stats` - Dashboard statistics and KPIs
+### Dashboard Endpoints
+```
+GET    /api/dashboard/stats     - Dashboard KPIs and statistics
+```
 
-### Users
-- `GET /api/users` - List all users (ADMIN only)
-- `GET /api/users/{id}` - Get user by ID
-- `POST /api/users` - Create user (ADMIN only)
-- `PUT /api/users/{id}` - Update user
-- `DELETE /api/users/{id}` - Delete user (ADMIN only)
+### User Management Endpoints
+```
+GET    /api/users               - List all users (paginated, ADMIN only)
+GET    /api/users/{id}          - Get user by ID
+POST   /api/users               - Create user (ADMIN only)
+PUT    /api/users/{id}          - Update user
+DELETE /api/users/{id}          - Delete user (ADMIN only)
+```
 
-### Organizations
-- `GET /api/organizations` - List organizations
-- `GET /api/organizations/{id}` - Get organization
-- `POST /api/organizations` - Create organization (ADMIN)
-- `PUT /api/organizations/{id}` - Update organization
-- `DELETE /api/organizations/{id}` - Delete organization (ADMIN)
+### Organization Management Endpoints
+```
+GET    /api/organizations       - List all organizations
+GET    /api/organizations/{id}  - Get organization by ID
+POST   /api/organizations       - Create organization (ADMIN only)
+PUT    /api/organizations/{id}  - Update organization (ADMIN only)
+DELETE /api/organizations/{id}  - Delete organization (ADMIN only)
+```
 
-### Spaces & Bookings
-- Space management endpoints
-- Booking CRUD operations
-- Availability checking
-- Rate calculation
+### Space Management Endpoints
+```
+GET    /api/spaces              - List business spaces (paginated)
+GET    /api/spaces/all          - List all spaces (no pagination)
+GET    /api/spaces/{id}         - Get space by ID
+POST   /api/spaces              - Create space (ADMIN, MARKETING_STAFF)
+PUT    /api/spaces/{id}         - Update space (ADMIN, MARKETING_STAFF)
+DELETE /api/spaces/{id}         - Delete space (ADMIN only)
+GET    /api/spaces/types        - List all space types
+GET    /api/spaces/types/{id}   - Get space type by ID
+```
 
-### Complaints
-- Complaint submission
-- Status updates
-- Comment system
+### Booking Management Endpoints
+```
+GET    /api/bookings            - List bookings (paginated)
+GET    /api/bookings/all        - List all bookings (no pagination)
+GET    /api/bookings/{id}       - Get booking by ID
+POST   /api/bookings            - Create booking (authenticated users)
+PUT    /api/bookings/{id}       - Update booking (authenticated users)
+DELETE /api/bookings/{id}       - Delete booking (ADMIN, MARKETING_STAFF)
+```
+
+### Complaint Management Endpoints
+```
+GET    /api/complaints          - List complaints (paginated)
+GET    /api/complaints/all      - List all complaints (no pagination)
+GET    /api/complaints/{id}     - Get complaint by ID
+POST   /api/complaints          - Submit complaint (authenticated users)
+PUT    /api/complaints/{id}     - Update complaint status (ADMIN, MARKETING_STAFF)
+DELETE /api/complaints/{id}     - Delete complaint (ADMIN only)
+```
+
+### Report Endpoints
+```
+GET    /api/reports/occupancy   - Occupancy report with metrics
+GET    /api/reports/revenue     - Revenue analytics report
+GET    /api/reports/maintenance - Maintenance/complaint statistics
+```
 
 ## 🐛 Troubleshooting
 

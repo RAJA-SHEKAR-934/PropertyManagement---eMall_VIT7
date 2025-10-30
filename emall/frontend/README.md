@@ -39,7 +39,7 @@ ng serve
 Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
 
 ### Default Login Credentials
-- **Admin**: admin@emall.com / password123
+- **Admin**: admin@emall.local / password123
 - **Staff**: staff@emall.com / password123
 - **Owner**: owner@emall.com / password123
 

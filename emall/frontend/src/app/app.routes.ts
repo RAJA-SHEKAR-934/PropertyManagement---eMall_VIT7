@@ -6,6 +6,9 @@ import { SignupComponent } from './pages/signup/signup.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { UsersComponent } from './pages/users/users.component';
 import { OrgsComponent } from './pages/orgs/orgs.component';
+import { SpacesComponent } from './pages/spaces/spaces.component';
+import { BookingsComponent } from './pages/bookings/bookings.component';
+import { ComplaintsComponent } from './pages/complaints/complaints.component';
 
 export const routes: Routes = [
   {
@@ -33,6 +36,20 @@ export const routes: Routes = [
         component: OrgsComponent,
         canActivate: [roleGuard],
         data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'spaces',
+        component: SpacesComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN', 'MARKETING_STAFF'] }
+      },
+      {
+        path: 'bookings',
+        component: BookingsComponent
+      },
+      {
+        path: 'complaints',
+        component: ComplaintsComponent
       },
       {
         path: 'calendar',

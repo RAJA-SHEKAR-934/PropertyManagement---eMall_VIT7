@@ -8,7 +8,9 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,5 +39,14 @@ public class OrgController {
     ) {
         OrganizationResponse response = orgService.createOrganization(request);
         return ResponseEntity.ok(ApiResponse.ok(response, "Organization created"));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<OrganizationResponse>> updateOrganization(
+        @PathVariable Long id,
+        @Valid @RequestBody OrganizationRequest request
+    ) {
+        OrganizationResponse response = orgService.updateOrganization(id, request);
+        return ResponseEntity.ok(ApiResponse.ok(response, "Organization updated"));
     }
 }

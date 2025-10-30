@@ -1,0 +1,79 @@
+═══════════════════════════════════════════════════════════════
+  QUICK FIX: Admin User Not Found in Database
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: Cannot login with admin@emall.local / test123
+
+SOLUTION: Reset the database to create admin user properly
+
+
+STEP-BY-STEP FIX:
+═════════════════
+
+1. STOP THE BACKEND SERVER
+   ---------------------------
+   In the backend terminal, press: Ctrl+C
+
+
+2. RESET THE DATABASE (Choose your OS)
+   ------------------------------------
+
+   Windows:
+   --------
+   cd emall\backend
+   reset-database.bat
+
+   Linux/Mac:
+   ----------
+   cd emall/backend
+   ./reset-database.sh
+
+   Manual (Any OS):
+   ----------------
+   cd emall/backend
+   # Windows
+   del data\emall-dev.sqlite
+   # Linux/Mac
+   rm data/emall-dev.sqlite
+
+
+3. RESTART THE BACKEND
+   --------------------
+   cd emall/backend
+   ./mvnw spring-boot:run
+
+   Wait for: "Started EmallApplication"
+
+
+4. TEST LOGIN
+   -----------
+   Open browser: http://localhost:4200
+
+   Email:    admin@emall.local
+   Password: test123
+
+
+═══════════════════════════════════════════════════════════════
+
+WHAT THE RESET DOES:
+- Creates automatic backup of current database
+- Deletes the database file
+- On backend restart, Flyway recreates database with all migrations
+- Admin user is created by V1__core_users_roles_org.sql migration
+
+BACKUP LOCATION:
+emall/backend/data/emall-dev.sqlite.backup.TIMESTAMP
+
+═══════════════════════════════════════════════════════════════
+
+STILL NOT WORKING?
+
+Check these:
+1. Correct email domain: @emall.local (NOT @emall.com)
+2. Correct password: test123 (NOT admin123)
+3. Backend logs show: "Started EmallApplication"
+4. Database file created: emall/backend/data/emall-dev.sqlite
+
+For more help, see: DATABASE_MANAGEMENT.md
+
+═══════════════════════════════════════════════════════════════

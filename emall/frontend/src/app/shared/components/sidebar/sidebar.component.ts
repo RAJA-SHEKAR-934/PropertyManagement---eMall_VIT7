@@ -38,6 +38,9 @@ export class SidebarComponent {
 
   readonly navLinks: NavLink[] = [
     { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
+    { label: 'Spaces', path: '/spaces', icon: 'meeting_room', roles: ['ADMIN', 'MARKETING_STAFF'] },
+    { label: 'Bookings', path: '/bookings', icon: 'event_available' },
+    { label: 'Complaints', path: '/complaints', icon: 'report_problem' },
     { label: 'Calendar', path: '/calendar', icon: 'event' },
     { label: 'Reports', path: '/reports', icon: 'analytics', roles: ['ADMIN', 'MARKETING_STAFF'] },
     { label: 'Users', path: '/users', icon: 'group', roles: ['ADMIN'] },

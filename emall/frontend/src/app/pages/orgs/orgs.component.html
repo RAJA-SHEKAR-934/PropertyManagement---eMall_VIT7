@@ -1,12 +1,21 @@
-<div class="space-y-4">
-  <div class="flex items-center justify-between">
-    <h2 class="text-2xl font-semibold">Organizations</h2>
+<div class="page-container">
+  <div class="section-header">
+    <h2 class="section-title">Organizations</h2>
+    <div class="section-actions">
+      <button mat-raised-button color="primary" (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Add New Organization
+      </button>
+    </div>
   </div>
 
-  <mat-progress-spinner *ngIf="loading()" mode="indeterminate" diameter="48" class="mx-auto"></mat-progress-spinner>
+  <div *ngIf="loading()" class="loading-container">
+    <mat-progress-spinner mode="indeterminate" diameter="48" class="loading-spinner"></mat-progress-spinner>
+    <p class="loading-text">Loading organizations...</p>
+  </div>
 
-  <div *ngIf="!loading() && organizations().length; else emptyState" class="overflow-hidden rounded-xl border border-slate-200 bg-white">
-    <table mat-table [dataSource]="organizations()" class="mat-elevation-z1">
+  <div *ngIf="!loading() && organizations().length; else emptyState" class="table-container">
+    <table mat-table [dataSource]="organizations()">
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef>Name</th>
         <td mat-cell *matCellDef="let org">{{ org.name }}</td>
@@ -17,13 +26,21 @@
       </ng-container>
       <ng-container matColumnDef="contact">
         <th mat-header-cell *matHeaderCellDef>Contact</th>
-        <td mat-cell *matCellDef="let org">{{ org.contactEmail || org.contactPhone || '—' }}</td>
+        <td mat-cell *matCellDef="let org">{{ org.contactEmail || org.contactPhone || 'ï¿½' }}</td>
       </ng-container>
       <ng-container matColumnDef="website">
         <th mat-header-cell *matHeaderCellDef>Website</th>
         <td mat-cell *matCellDef="let org">
           <a *ngIf="org.website" class="text-indigo-600" [href]="org.website" target="_blank" rel="noopener">{{ org.website }}</a>
-          <span *ngIf="!org.website">—</span>
+          <span *ngIf="!org.website">ï¿½</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let org">
+          <button mat-icon-button color="primary" (click)="openEditDialog(org)" matTooltip="Edit organization">
+            <mat-icon>edit</mat-icon>
+          </button>
         </td>
       </ng-container>
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -32,8 +49,14 @@
   </div>
 
   <ng-template #emptyState>
-    <div class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">
-      No organizations onboarded yet.
+    <div class="empty-state">
+      <mat-icon class="empty-icon">business</mat-icon>
+      <h3 class="empty-title">No Organizations Yet</h3>
+      <p class="empty-message">Get started by adding your first organization to the system.</p>
+      <button mat-raised-button color="primary" (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Add Organization
+      </button>
     </div>
   </ng-template>
 </div>

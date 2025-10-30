@@ -44,37 +44,57 @@ export class ReportService {
   // Occupancy Reports
   getOccupancyReport(dateRange?: ReportDateRange): Observable<OccupancyReport> {
     const range = dateRange || this.currentDateRange;
-    
-    // In real implementation: return this.http.get<OccupancyReport>(`${this.apiUrl}/occupancy`, { params: range });
-    
-    return of(this.generateMockOccupancyReport(range));
+
+    const params = {
+      startDate: range.start.toISOString().split('T')[0],
+      endDate: range.end.toISOString().split('T')[0]
+    };
+
+    return this.http.get<any>(`${this.apiUrl}/occupancy`, { params }).pipe(
+      map(response => this.transformOccupancyReport(response.data, range))
+    );
   }
 
   // Revenue Reports
   getRevenueReport(dateRange?: ReportDateRange): Observable<RevenueReport> {
     const range = dateRange || this.currentDateRange;
-    
-    // In real implementation: return this.http.get<RevenueReport>(`${this.apiUrl}/revenue`, { params: range });
-    
-    return of(this.generateMockRevenueReport(range));
+
+    const params = {
+      startDate: range.start.toISOString().split('T')[0],
+      endDate: range.end.toISOString().split('T')[0]
+    };
+
+    return this.http.get<any>(`${this.apiUrl}/revenue`, { params }).pipe(
+      map(response => this.transformRevenueReport(response.data, range))
+    );
   }
 
   // Maintenance Reports
   getMaintenanceReport(dateRange?: ReportDateRange): Observable<MaintenanceReport> {
     const range = dateRange || this.currentDateRange;
-    
-    // In real implementation: return this.http.get<MaintenanceReport>(`${this.apiUrl}/maintenance`, { params: range });
-    
-    return of(this.generateMockMaintenanceReport(range));
+
+    const params = {
+      startDate: range.start.toISOString().split('T')[0],
+      endDate: range.end.toISOString().split('T')[0]
+    };
+
+    return this.http.get<any>(`${this.apiUrl}/maintenance`, { params }).pipe(
+      map(response => this.transformMaintenanceReport(response.data, range))
+    );
   }
 
   // User Activity Reports
   getUserActivityReport(dateRange?: ReportDateRange): Observable<UserActivityReport> {
     const range = dateRange || this.currentDateRange;
-    
-    // In real implementation: return this.http.get<UserActivityReport>(`${this.apiUrl}/user-activity`, { params: range });
-    
-    return of(this.generateMockUserActivityReport(range));
+
+    const params = {
+      startDate: range.start.toISOString().split('T')[0],
+      endDate: range.end.toISOString().split('T')[0]
+    };
+
+    return this.http.get<any>(`${this.apiUrl}/user-activity`, { params }).pipe(
+      map(response => this.transformUserActivityReport(response.data, range))
+    );
   }
 
   // Export functionality
@@ -265,6 +285,63 @@ export class ReportService {
           'Avg Session': '25.5 minutes'
         }
       }
+    };
+  }
+
+  // Transform backend responses to frontend models
+  private transformOccupancyReport(data: any, range: ReportDateRange): OccupancyReport {
+    return {
+      ...data,
+      dateRange: range,
+      generatedAt: new Date(),
+      data: data.occupancyData.map((item: any) => ({
+        label: item.spaceName,
+        value: item.occupancyRate,
+        category: 'occupancy'
+      }))
+    };
+  }
+
+  private transformRevenueReport(data: any, range: ReportDateRange): RevenueReport {
+    return {
+      ...data,
+      dateRange: range,
+      generatedAt: new Date(),
+      data: data.revenueData.map((item: any) => ({
+        label: item.period,
+        value: item.totalRevenue,
+        category: 'revenue'
+      }))
+    };
+  }
+
+  private transformMaintenanceReport(data: any, range: ReportDateRange): MaintenanceReport {
+    return {
+      ...data,
+      dateRange: range,
+      generatedAt: new Date(),
+      data: data.maintenanceData.map((item: any) => ({
+        label: item.maintenanceType,
+        value: item.count,
+        category: 'maintenance'
+      }))
+    };
+  }
+
+  private transformUserActivityReport(data: any, range: ReportDateRange): UserActivityReport {
+    return {
+      ...data,
+      dateRange: range,
+      generatedAt: new Date(),
+      data: data.userActivityData.map((item: any) => ({
+        label: item.userName,
+        value: item.loginCount,
+        category: 'user-activity'
+      })),
+      userActivityData: data.userActivityData.map((item: any) => ({
+        ...item,
+        lastLogin: new Date(item.lastLogin)
+      }))
     };
   }
 

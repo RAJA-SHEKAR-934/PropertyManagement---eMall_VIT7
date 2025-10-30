@@ -1,0 +1,444 @@
+// eMall Standardized Page Layout Styles
+// Consistent spacing, typography, and component styling across all pages
+
+// === PAGE CONTAINERS ===
+.page-container {
+  max-width: 100%;
+  padding: 24px;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  background-color: #f5f7fa;
+  min-height: calc(100vh - 64px); // Account for header
+}
+
+// === PAGE HEADERS ===
+.page-header {
+  margin-bottom: 32px;
+
+  .page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #202124;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #5f6368;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+// === SECTION HEADERS ===
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #202124;
+    margin: 0;
+  }
+
+  .section-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
+// === CARDS ===
+.content-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin-bottom: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  &.no-padding {
+    padding: 0;
+  }
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #5f6368;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #202124;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-change {
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    &.positive {
+      color: #34a853;
+    }
+
+    &.negative {
+      color: #ea4335;
+    }
+
+    &.neutral {
+      color: #5f6368;
+    }
+  }
+}
+
+// === TABLES ===
+.table-container {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  ::ng-deep {
+    .mat-mdc-table {
+      width: 100%;
+      background: #ffffff;
+    }
+
+    .mat-mdc-header-row {
+      background: #f5f7fa;
+
+      .mat-mdc-header-cell {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #202124;
+        border-bottom: 2px solid #e0e0e0;
+        padding: 16px;
+      }
+    }
+
+    .mat-mdc-row {
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #f5f7fa;
+      }
+
+      .mat-mdc-cell {
+        font-size: 0.875rem;
+        color: #202124;
+        padding: 16px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+    }
+
+    .mat-mdc-paginator {
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+    }
+  }
+}
+
+// === EMPTY STATES ===
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px dashed #e0e0e0;
+
+  .empty-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #9aa0a6;
+    margin-bottom: 16px;
+  }
+
+  .empty-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #202124;
+    margin: 0 0 8px 0;
+  }
+
+  .empty-message {
+    font-size: 0.875rem;
+    color: #5f6368;
+    margin: 0 0 24px 0;
+    max-width: 400px;
+  }
+}
+
+// === LOADING STATES ===
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+
+  .loading-spinner {
+    margin-bottom: 16px;
+
+    ::ng-deep circle {
+      stroke: #1a73e8;
+    }
+  }
+
+  .loading-text {
+    font-size: 0.875rem;
+    color: #5f6368;
+    margin: 0;
+  }
+}
+
+// === BUTTONS ===
+.button-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+// === GRIDS ===
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+// === SPACING UTILITIES ===
+.spacing-bottom-sm { margin-bottom: 12px; }
+.spacing-bottom-md { margin-bottom: 24px; }
+.spacing-bottom-lg { margin-bottom: 32px; }
+.spacing-bottom-xl { margin-bottom: 48px; }
+
+.spacing-top-sm { margin-top: 12px; }
+.spacing-top-md { margin-top: 24px; }
+.spacing-top-lg { margin-top: 32px; }
+.spacing-top-xl { margin-top: 48px; }
+
+// === RESPONSIVE DESIGN ===
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+
+  .page-header {
+    margin-bottom: 24px;
+
+    .page-title {
+      font-size: 1.5rem;
+    }
+
+    .page-subtitle {
+      font-size: 0.875rem;
+    }
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    .section-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  .content-card {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+
+    .stat-value {
+      font-size: 1.5rem;
+    }
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-auto {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .table-container {
+    ::ng-deep {
+      .mat-mdc-header-cell,
+      .mat-mdc-cell {
+        padding: 12px 8px;
+        font-size: 0.75rem;
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .page-container {
+    padding: 20px;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// === FORM SECTIONS ===
+.form-section {
+  margin-bottom: 32px;
+
+  .form-section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #202124;
+    margin: 0 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .form-section-description {
+    font-size: 0.875rem;
+    color: #5f6368;
+    margin: 0 0 24px 0;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+// === BADGES & CHIPS ===
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.badge-primary {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+  }
+
+  &.badge-success {
+    background-color: #e6f4ea;
+    color: #34a853;
+  }
+
+  &.badge-warning {
+    background-color: #fef7e0;
+    color: #fbbc04;
+  }
+
+  &.badge-danger {
+    background-color: #fce8e6;
+    color: #ea4335;
+  }
+
+  &.badge-secondary {
+    background-color: #f1f3f4;
+    color: #5f6368;
+  }
+}
+
+// === DIVIDERS ===
+.divider {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 24px 0;
+
+  &.divider-thick {
+    height: 2px;
+  }
+
+  &.divider-dashed {
+    border-top: 1px dashed #e0e0e0;
+    height: 0;
+  }
+}
+
+// === TEXT UTILITIES ===
+.text-primary { color: #202124; }
+.text-secondary { color: #5f6368; }
+.text-success { color: #34a853; }
+.text-warning { color: #fbbc04; }
+.text-danger { color: #ea4335; }
+.text-info { color: #1a73e8; }
+
+.font-weight-normal { font-weight: 400; }
+.font-weight-medium { font-weight: 500; }
+.font-weight-semibold { font-weight: 600; }
+.font-weight-bold { font-weight: 700; }
+
+.text-small { font-size: 0.75rem; }
+.text-base { font-size: 0.875rem; }
+.text-large { font-size: 1rem; }
+.text-xlarge { font-size: 1.25rem; }

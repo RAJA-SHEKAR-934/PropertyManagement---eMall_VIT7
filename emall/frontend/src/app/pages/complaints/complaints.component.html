@@ -1,0 +1,68 @@
+<div class="page-container">
+  <div class="section-header">
+    <h2 class="section-title">Complaints</h2>
+    <div class="section-actions">
+      <button mat-raised-button color="primary" (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Submit Complaint
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading()" class="loading-container">
+    <mat-progress-spinner mode="indeterminate" diameter="48" class="loading-spinner"></mat-progress-spinner>
+    <p class="loading-text">Loading complaints...</p>
+  </div>
+
+  <div *ngIf="!loading() && complaints().length; else emptyState" class="table-container">
+    <table mat-table [dataSource]="complaints()">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let complaint">{{ complaint.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="organization">
+        <th mat-header-cell *matHeaderCellDef>Organization</th>
+        <td mat-cell *matCellDef="let complaint">{{ complaint.organizationName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="reportedBy">
+        <th mat-header-cell *matHeaderCellDef>Reported By</th>
+        <td mat-cell *matCellDef="let complaint">{{ complaint.reportedByName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let complaint">
+          <span class="badge" [ngClass]="getStatusClass(complaint.status)">
+            {{ getStatusLabel(complaint.status) }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let complaint">
+          <button mat-icon-button color="primary" (click)="openEditDialog(complaint)" matTooltip="Edit complaint">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <mat-icon class="empty-icon">report_problem</mat-icon>
+      <h3 class="empty-title">No Complaints Yet</h3>
+      <p class="empty-message">Submit a complaint to track maintenance issues or facility problems.</p>
+      <button mat-raised-button color="primary" (click)="openAddDialog()">
+        <mat-icon>add</mat-icon>
+        Submit Complaint
+      </button>
+    </div>
+  </ng-template>
+</div>

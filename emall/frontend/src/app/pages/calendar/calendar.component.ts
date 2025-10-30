@@ -26,12 +26,11 @@ export class CalendarComponent implements OnInit {
       center: 'title',
       right: 'dayGridMonth,timeGridWeek,timeGridDay'
     },
-    editable: true,
-    selectable: true,
-    selectMirror: true,
+    editable: false,        // Calendar is read-only
+    selectable: false,      // Disable date selection
+    selectMirror: false,
     dayMaxEvents: true,
     weekends: true,
-    select: this.handleDateSelect.bind(this),
     eventClick: this.handleEventClick.bind(this),
     eventsSet: this.handleEvents.bind(this),
     height: 'auto',
@@ -80,46 +79,20 @@ export class CalendarComponent implements OnInit {
     return colors[eventType] || '#2196F3';
   }
 
-  handleDateSelect(selectInfo: DateSelectArg): void {
-    const dialogRef = this.dialog.open(CalendarEventDialogComponent, {
-      width: '500px',
-      data: {
-        start: selectInfo.start,
-        end: selectInfo.end,
-        allDay: selectInfo.allDay
-      }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.calendarService.createEvent(result).subscribe(event => {
-          this.loadEvents();
-        });
-      }
-      selectInfo.view.calendar.unselect();
-    });
-  }
-
   handleEventClick(clickInfo: EventClickArg): void {
-    const event = this.currentEvents.find(e => e.id === clickInfo.event.id);
-    if (event) {
-      const dialogRef = this.dialog.open(CalendarEventDialogComponent, {
-        width: '500px',
-        data: { ...event, isEdit: true }
-      });
+    // Display booking details in a read-only view
+    const eventData = clickInfo.event;
+    const extendedProps = eventData.extendedProps;
 
-      dialogRef.afterClosed().subscribe(result => {
-        if (result === 'delete') {
-          this.calendarService.deleteEvent(event.id).subscribe(() => {
-            this.loadEvents();
-          });
-        } else if (result) {
-          this.calendarService.updateEvent({ ...result, id: event.id }).subscribe(() => {
-            this.loadEvents();
-          });
-        }
-      });
-    }
+    // Show booking information - redirect to Bookings page would be ideal
+    alert(
+      `Booking Details:\n\n` +
+      `Title: ${eventData.title}\n` +
+      `Start: ${eventData.start?.toLocaleDateString()}\n` +
+      `End: ${eventData.end?.toLocaleDateString()}\n` +
+      `Description: ${extendedProps['description'] || 'N/A'}\n\n` +
+      `To edit this booking, please visit the Bookings page.`
+    );
   }
 
   handleEvents(events: any[]): void {

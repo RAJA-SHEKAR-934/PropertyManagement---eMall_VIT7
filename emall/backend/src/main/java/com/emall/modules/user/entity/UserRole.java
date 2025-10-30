@@ -1,6 +1,5 @@
 package com.emall.modules.user.entity;
 
-import com.emall.common.audit.AuditableEntity;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -10,7 +9,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "user_roles")
-public class UserRole extends AuditableEntity {
+public class UserRole {
 
     @EmbeddedId
     private UserRoleId id = new UserRoleId();

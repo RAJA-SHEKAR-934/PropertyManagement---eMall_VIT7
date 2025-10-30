@@ -1,0 +1,77 @@
+═══════════════════════════════════════════════════════════════
+  eMall Property Management - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+STEP 1: START BACKEND SERVER
+-----------------------------
+Open Terminal/Command Prompt #1:
+
+cd emall/backend
+./mvnw spring-boot:run
+
+Wait for message: "Started EmallBackendApplication"
+Backend URL: http://localhost:8081
+
+
+STEP 2: START FRONTEND SERVER
+------------------------------
+Open NEW Terminal/Command Prompt #2:
+
+cd emall/frontend
+npm install          (first time only - takes 2-3 minutes)
+npm start
+
+Wait for: "Compiled successfully"
+Frontend URL: http://localhost:4200 (opens automatically)
+
+
+STEP 3: LOGIN
+-------------
+Browser will open automatically to: http://localhost:4200
+
+Login Credentials:
+  Email:    admin@emall.local
+  Password: test123
+
+
+STEP 4: TEST NEW FEATURES
+--------------------------
+✨ Check these NEW pages from Phase 3:
+
+1. Spaces       - Create and manage rental spaces
+2. Bookings     - Make reservations with date picker
+3. Complaints   - Submit and track issues
+4. Calendar     - See all bookings on calendar view
+5. Reports      - View occupancy, revenue, maintenance reports
+
+
+STOP SERVERS
+------------
+In each terminal, press: Ctrl + C
+
+
+TROUBLESHOOTING
+---------------
+Backend port conflict:
+  netstat -ano | findstr :8081
+  taskkill /PID <number> /F
+
+Frontend port conflict:
+  netstat -ano | findstr :4200
+  taskkill /PID <number> /F
+
+Reset database:
+  cd emall/backend
+  rm data/emall-dev.sqlite
+  ./mvnw spring-boot:run
+
+
+QUICK VERIFICATION
+------------------
+Backend running?    http://localhost:8081
+Frontend running?   http://localhost:4200
+Can you login?      admin@emall.local / test123
+
+═══════════════════════════════════════════════════════════════
+For detailed instructions, see RUNNING_INSTRUCTIONS.md
+═══════════════════════════════════════════════════════════════

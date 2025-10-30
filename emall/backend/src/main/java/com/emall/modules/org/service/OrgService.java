@@ -1,6 +1,7 @@
 package com.emall.modules.org.service;
 
 import com.emall.common.exception.ApiException;
+import com.emall.common.exception.NotFoundException;
 import com.emall.modules.org.dto.AddressRequest;
 import com.emall.modules.org.dto.AddressResponse;
 import com.emall.modules.org.dto.OrganizationRequest;
@@ -39,6 +40,47 @@ public class OrgService {
             Address address = mapAddress(request.address());
             organization.setAddress(address);
         }
+        Organization saved = organizationRepository.save(organization);
+        return mapToResponse(saved);
+    }
+
+    public OrganizationResponse updateOrganization(Long id, OrganizationRequest request) {
+        Organization organization = organizationRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Organization not found"));
+
+        // Check if code is being changed and if new code already exists
+        if (!organization.getCode().equals(request.code()) &&
+            organizationRepository.existsByCode(request.code())) {
+            throw new ApiException("Organization code already exists");
+        }
+
+        organization.setName(request.name());
+        organization.setCode(request.code());
+        organization.setDescription(request.description());
+        organization.setContactEmail(request.contactEmail());
+        organization.setContactPhone(request.contactPhone());
+        organization.setWebsite(request.website());
+
+        if (request.address() != null) {
+            if (organization.getAddress() != null) {
+                // Update existing address
+                Address address = organization.getAddress();
+                address.setLine1(request.address().line1());
+                address.setLine2(request.address().line2());
+                address.setCity(request.address().city());
+                address.setState(request.address().state());
+                address.setCountry(request.address().country());
+                address.setPostalCode(request.address().postalCode());
+            } else {
+                // Create new address
+                Address address = mapAddress(request.address());
+                organization.setAddress(address);
+            }
+        } else {
+            // Remove address if null
+            organization.setAddress(null);
+        }
+
         Organization saved = organizationRepository.save(organization);
         return mapToResponse(saved);
     }
