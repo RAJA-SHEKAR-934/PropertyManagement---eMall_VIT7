@@ -28,7 +28,6 @@ public class OrgController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'MARKETING_STAFF', 'SPACE_OWNER')")
     public ResponseEntity<ApiResponse<List<OrganizationResponse>>> listOrganizations() {
         return ResponseEntity.ok(ApiResponse.ok(orgService.listOrganizations()));
     }

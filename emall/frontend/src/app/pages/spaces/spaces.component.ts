@@ -191,7 +191,11 @@ export class SpacesComponent implements OnInit {
       next: (response) => this.spaces.set(response.data),
       error: (error) => {
         console.error('Failed to load spaces:', error);
-        this.spaces.set([]);
+        // Don't clear the spaces list on error - keep existing data visible
+        // Only clear if we have no data at all
+        if (this.spaces().length === 0) {
+          this.spaces.set([]);
+        }
       }
     });
   }

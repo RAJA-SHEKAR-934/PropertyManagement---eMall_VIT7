@@ -216,7 +216,11 @@ export class BookingsComponent implements OnInit {
       next: (response) => this.bookings.set(response.data),
       error: (error) => {
         console.error('Failed to load bookings:', error);
-        this.bookings.set([]);
+        // Don't clear the bookings list on error - keep existing data visible
+        // Only clear if we have no data at all
+        if (this.bookings().length === 0) {
+          this.bookings.set([]);
+        }
       }
     });
   }

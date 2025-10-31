@@ -158,4 +158,31 @@ public class TestController {
             return ResponseEntity.status(500).body(response);
         }
     }
+
+    @GetMapping("/current-user-authorities")
+    public ResponseEntity<Map<String, Object>> getCurrentUserAuthorities() {
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            var authentication = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+            if (authentication != null && authentication.isAuthenticated()) {
+                response.put("username", authentication.getName());
+                response.put("authorities", authentication.getAuthorities().stream()
+                    .map(auth -> auth.getAuthority())
+                    .toList());
+                response.put("authenticated", true);
+            } else {
+                response.put("authenticated", false);
+                response.put("message", "No authentication found");
+            }
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (Exception e) {
+            response.put("status", "ERROR");
+            response.put("message", "Failed to get authorities: " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(response);
+        }
+    }
 }

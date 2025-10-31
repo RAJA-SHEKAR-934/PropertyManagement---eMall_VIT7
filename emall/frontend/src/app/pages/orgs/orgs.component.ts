@@ -158,7 +158,12 @@ export class OrgsComponent implements OnInit {
       next: ({ data }) => this.organizations.set(data),
       error: (error) => {
         console.error('Failed to load organizations:', error);
-        this.organizations.set([]);
+        // Don't clear the organizations list on error - keep existing data visible
+        // Only clear if we have no data at all
+        if (this.organizations().length === 0) {
+          this.organizations.set([]);
+        }
+        // TODO: Show error notification to user
       }
     });
   }

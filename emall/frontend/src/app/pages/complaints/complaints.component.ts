@@ -197,7 +197,11 @@ export class ComplaintsComponent implements OnInit {
       next: (response) => this.complaints.set(response.data),
       error: (error) => {
         console.error('Failed to load complaints:', error);
-        this.complaints.set([]);
+        // Don't clear the complaints list on error - keep existing data visible
+        // Only clear if we have no data at all
+        if (this.complaints().length === 0) {
+          this.complaints.set([]);
+        }
       }
     });
   }
